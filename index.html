@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QSL Generator · Panamá Edition (Beta 1)</title>
+<title>QSL Generator · Panamá Edition v 1.0</title>
 
-<!-- Aplicar tema ANTES de pintar CSS para evitar flash -->
 <script>
 (function(){
   try{
     var saved = localStorage.getItem('qsl-theme');
     var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.setAttribute('data-theme', saved || (sysDark ? 'dark' : 'light'));
-  }catch(e){
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
+  }catch(e){ document.documentElement.setAttribute('data-theme', 'dark'); }
 })();
 </script>
 
@@ -26,14 +23,12 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
 
-  /* ============ PALETA PANAMÁ (fija, no depende del tema) ============ */
   :root{
     --pan-red:#DA121A;
     --pan-blue:#003893;
     --pan-navy:#002B5C;
   }
 
-  /* ============ TEMA OSCURO ============ */
   [data-theme="dark"]{
     --bg-base:#070c15;
     --bg-glow-red:rgba(218,18,26,0.15);
@@ -58,10 +53,9 @@
     --toggle-bg-hover:rgba(255,255,255,0.16);
     --canvas-shadow:0 26px 70px rgba(0,0,0,.65);
     --file-text:#8ea1bd;
-    --logo-border:#2a3d5c;
+    --toast-bg:#0d2444;
   }
 
-  /* ============ TEMA CLARO ============ */
   [data-theme="light"]{
     --bg-base:#eef2f8;
     --bg-glow-red:rgba(218,18,26,0.07);
@@ -86,7 +80,7 @@
     --toggle-bg-hover:rgba(15,42,82,0.13);
     --canvas-shadow:0 26px 70px rgba(15,42,82,.22);
     --file-text:#5b7291;
-    --logo-border:#c9d4e2;
+    --toast-bg:#0d2444;
   }
 
   body{
@@ -97,16 +91,26 @@
       var(--bg-base) fixed;
     color:var(--text); min-height:100vh;
     transition: background-color .3s, color .3s;
+    display: flex; flex-direction: column;
   }
 
   .app{
-    display:grid; grid-template-columns:392px 1fr; gap:26px;
-    max-width:1680px; margin:0 auto; padding:26px; align-items:start;
+    display:grid;
+    grid-template-columns:392px 1fr;
+    gap:22px;
+    max-width:1680px;
+    margin: 0 auto;
+    padding: 26px;
+    align-items:start;
+    flex: 1;
+    width: 100%;
   }
-  @media(max-width:1020px){ .app{grid-template-columns:1fr; padding:16px} }
+  @media(max-width:1020px){
+    .app{grid-template-columns:1fr; padding:16px}
+  }
 
-  /* ---------- PANEL DE CONTROLES ---------- */
-  .panel{
+  /* ---------- PANEL BASE (izquierdo y horizontal) ---------- */
+  .panel, .contacted-panel{
     background:var(--panel-bg);
     border:1px solid var(--panel-border);
     border-radius:18px; padding:22px;
@@ -114,12 +118,66 @@
     position:relative; overflow:hidden;
     transition: background .3s, border-color .3s, box-shadow .3s;
   }
-  .panel::before{
+  .panel::before, .contacted-panel::before{
     content:""; position:absolute; top:0; left:0; right:0; height:4px;
     background:linear-gradient(90deg,var(--pan-red) 0%,var(--pan-red) 33%,#fff 33%,#fff 66%,var(--pan-blue) 66%,var(--pan-blue) 100%);
   }
 
-  /* ---------- BOTÓN TEMA ---------- */
+  /* ---------- TARJETA HORIZONTAL CONTACTED ---------- */
+  .contacted-panel{
+    grid-column: 1 / -1;
+    padding: 22px 24px;
+  }
+
+  .contacted-header{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(218,18,26,.22);
+  }
+  .contacted-header .flag-mini{
+    width: 26px; height: 18px;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    flex-shrink: 0;
+    display: inline-flex;
+  }
+  .contacted-header .flag-mini svg{ width:100%; height:100%; display:block; }
+  .contacted-header h2{
+    font-family:'Oswald',sans-serif;
+    font-size: 13.5px;
+    letter-spacing: 2.2px;
+    color: var(--pan-red);
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .contacted-header .badge-to{
+    margin-left: auto;
+    font-family:'Oswald',sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .contacted-fields{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 18px;
+  }
+  @media(max-width:1200px){
+    .contacted-fields{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media(max-width:600px){
+    .contacted-fields{ grid-template-columns: 1fr; }
+  }
+
+  /* ---------- TEMA TOGGLE ---------- */
   .theme-toggle{
     position:absolute; top:20px; right:20px;
     width:40px; height:40px; border-radius:50%;
@@ -132,17 +190,14 @@
     padding:0; text-transform:none; letter-spacing:0;
     font-family:inherit; font-weight:400;
   }
-  .theme-toggle:hover{
-    background:var(--toggle-bg-hover);
-    transform:scale(1.08);
-  }
+  .theme-toggle:hover{ background:var(--toggle-bg-hover); transform:scale(1.08); }
   .theme-toggle:active{ transform:scale(.96); }
 
   .brand{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;flex-wrap:wrap;padding-right:46px}
   .brand h1{font-family:'Oswald',sans-serif;font-size:30px;letter-spacing:1px;font-weight:700}
   .brand h1 span{color:var(--pan-red)}
   .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--pan-red);box-shadow:0 0 14px var(--pan-red);transform:translateY(-4px)}
-  .beta{
+  .version-tag{
     font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:1.5px;
     background:var(--pan-red);color:#fff;padding:2px 8px;border-radius:10px;
     font-weight:700;transform:translateY(-2px);
@@ -158,8 +213,9 @@
     padding-bottom:6px;border-bottom:1px solid rgba(218,18,26,.22);width:100%;
   }
   label{display:block;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
-        color:var(--muted);font-weight:600;margin-bottom:10px}
-  input{
+        color:var(--muted);font-weight:600;margin-bottom:0}
+
+  input, select{
     display:block;width:100%;margin-top:5px;
     background:var(--input-bg);
     border:1px solid var(--input-border);
@@ -168,7 +224,24 @@
     font-family:inherit;font-size:14px;
     font-weight:500;letter-spacing:.3px;transition:.15s;outline:none;
   }
-  input:focus{
+  select{
+    padding-right:32px;
+    cursor:pointer;
+    appearance:none;
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+    background-size:11px 7px;
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238ea1bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  }
+  [data-theme="light"] select{
+    background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235b7291' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  }
+  select option{ background: var(--input-bg); color: var(--input-text); }
+  select optgroup{ background: var(--input-bg); color: var(--muted); font-weight:700; }
+
+  input:focus, select:focus{
     border-color:var(--pan-red);
     box-shadow:0 0 0 3px rgba(218,18,26,.15);
     background:var(--input-focus-bg);
@@ -176,7 +249,6 @@
   [data-theme="dark"] input[type="datetime-local"]{color-scheme:dark}
   [data-theme="light"] input[type="datetime-local"]{color-scheme:light}
 
-  /* ---------- FILE INPUT ---------- */
   input[type="file"]{
     padding:8px; font-size:11px; cursor:pointer; color:var(--file-text);
   }
@@ -185,17 +257,12 @@
     padding:7px 14px; border-radius:7px;
     font-family:'Oswald',sans-serif; font-size:11px;
     letter-spacing:1px; cursor:pointer; margin-right:12px;
-    text-transform:uppercase; font-weight:600;
-    transition:.15s;
+    text-transform:uppercase; font-weight:600; transition:.15s;
   }
-  input[type="file"]::file-selector-button:hover{
-    filter:brightness(1.12);
-  }
+  input[type="file"]::file-selector-button:hover{ filter:brightness(1.12); }
 
-  /* ---------- LOGO STATUS ---------- */
   .logo-info{
-    display:none;
-    align-items:center; gap:10px;
+    display:none; align-items:center; gap:10px;
     margin-top:8px; margin-bottom:10px;
   }
   .logo-chip{
@@ -220,32 +287,18 @@
   }
   .logo-info button:hover{
     border-color:var(--pan-red); color:var(--pan-red);
-    transform:none; filter:none;
   }
-  .logo-info button:active{ transform:none; }
 
-  /* ---------- BOTONES ---------- */
-  .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-  button{
-    font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:1.4px;font-weight:600;
-    padding:13px 10px;border-radius:11px;border:1px solid transparent;cursor:pointer;
-    transition:.18s;text-transform:uppercase;
+  /* ---------- FRECUENCIA INLINE ---------- */
+  .freq-inline{
+    display: flex;
+    gap: 6px;
+    margin-top: 5px;
   }
-  #btnPng{
-    background:var(--btn-ghost-bg);
-    color:var(--btn-ghost-color);
-    border-color:var(--btn-ghost-border);
-  }
-  #btnPng:hover{ filter:brightness(1.15); transform:translateY(-1px); }
-  #btnPdf{
-    background:linear-gradient(180deg,#f43a44,#b30812);
-    color:#fff;
-    box-shadow:0 6px 20px rgba(218,18,26,.35);
-  }
-  #btnPdf:hover{ filter:brightness(1.1); transform:translateY(-1px); }
-  button:active{ transform:translateY(0) scale(.985); }
+  .freq-inline input{ flex: 1 1 auto; margin-top: 0; min-width: 0; }
+  .freq-inline select{ width: 88px; flex: 0 0 88px; margin-top: 0; }
 
-  /* ---------- PREVIEW ---------- */
+  /* ---------- STAGE ---------- */
   .stage{
     background:var(--stage-bg);
     border:1px solid var(--stage-border);
@@ -265,29 +318,150 @@
     box-shadow:var(--canvas-shadow);
     transition: box-shadow .3s;
   }
+
+  /* ---------- BARRA DE EXPORTACIÓN ---------- */
+  .export-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:18px;
+    justify-content:center;
+    align-items:center;
+  }
+  .btn-export{
+    font-family:'Oswald',sans-serif;
+    font-size:14px;
+    letter-spacing:1.2px;
+    font-weight:600;
+    padding:12px 20px;
+    border-radius:10px;
+    background:var(--btn-ghost-bg);
+    color:var(--btn-ghost-color);
+    border:1px solid var(--btn-ghost-border);
+    cursor:pointer;
+    transition:.18s;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    line-height:1;
+  }
+  .btn-export:hover{ filter:brightness(1.15); transform:translateY(-1px); }
+  .btn-export:active{ transform:translateY(0) scale(.98); }
+  .btn-export .ico{ font-size:16px; line-height:1; }
+  .btn-primary{
+    background:linear-gradient(180deg,#f43a44,#b30812);
+    color:#fff;
+    border-color:transparent;
+    box-shadow:0 6px 20px rgba(218,18,26,.35);
+  }
+  .btn-primary:hover{ filter:brightness(1.1); }
+
+  /* ---------- SHARE MENU ---------- */
+  .share-wrap{ position:relative; display:inline-block; }
+  .share-menu{
+    display:none;
+    position:absolute;
+    bottom:calc(100% + 10px);
+    right:0;
+    background:var(--panel-bg);
+    border:1px solid var(--panel-border);
+    border-radius:12px;
+    padding:6px;
+    min-width:230px;
+    max-width:calc(100vw - 32px);
+    z-index:100;
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+    flex-direction:column;
+    gap:2px;
+  }
+  .share-menu.open{ display:flex; }
+  .share-menu button{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:0;
+    padding:10px 14px;
+    border-radius:8px;
+    background:transparent;
+    color:var(--text);
+    border:none;
+    text-align:left;
+    cursor:pointer;
+    text-transform:none;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    transition:.12s;
+    line-height:1.2;
+  }
+  .share-menu button:hover{ background:var(--toggle-bg-hover); }
+  .share-menu button .em{ font-size:16px; }
+  .share-menu hr{ border:none; border-top:1px solid var(--panel-border); margin:4px 0; }
+
   .hint{margin-top:12px;font-size:11.5px;color:var(--hint);letter-spacing:.3px;text-align:center}
   .hint b{color:var(--pan-red)}
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{
+    text-align:center;
+    padding:24px 16px 36px;
+    font-size:12.5px;
+    color:var(--muted);
+    letter-spacing:.4px;
+    line-height:1.7;
+    border-top:1px solid var(--panel-border);
+    margin-top:10px;
+  }
+  .site-footer strong{ color: var(--pan-red); font-weight: 700; }
+  .site-footer .flag{ font-size:14px; }
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--toast-bg);
+    color:#fff;
+    padding:12px 22px;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:500;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);
+    opacity:0;
+    transition:.3s;
+    z-index:9999;
+    pointer-events:none;
+    border:1px solid rgba(255,255,255,.1);
+    max-width:calc(100vw - 32px);
+    text-align:center;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .toast.error{ background:#8a1219; }
+  .toast.success{ background:#0d6b47; }
 </style>
 </head>
 <body>
 
 <div class="app">
 
-  <!-- ============ CONTROLES ============ -->
+  <!-- ============ PANEL IZQUIERDO: MI ESTACIÓN ============ -->
   <aside class="panel">
-    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema" type="button">🌙</button>
 
     <div class="brand">
       <span class="dot"></span>
       <h1>QSL <span>GEN</span></h1>
-      <span class="beta">BETA 1</span>
+      <span class="version-tag">v 1.0</span>
       <span class="flag-emoji">🇵🇦</span>
     </div>
-    <p class="sub">Panamá Edition · <b>140 × 90 mm</b> · 300 DPI · Tarjetas QSL digitales</p>
+    <p class="sub">Panamá Edition · <b>140 × 90 mm</b> · 300 DPI</p>
 
     <fieldset>
       <legend>Mi estación · From</legend>
-      <label>Indicativo<input id="myCall" value="HP1ABC" autocomplete="off"></label>
+      <label>Indicativo<input id="myCall" value="HP1CRM" autocomplete="off"></label>
       <label>Operador<input id="myName" value="Juan Pérez" autocomplete="off"></label>
       <label>QTH<input id="myQth" value="Ciudad de Panamá, Panamá" autocomplete="off"></label>
       <label>Grid Locator<input id="myGrid" value="FJ08KV" autocomplete="off"></label>
@@ -299,40 +473,140 @@
         <button type="button" id="logoClear">✕ Quitar</button>
       </div>
     </fieldset>
-
-    <fieldset>
-      <legend>Estación contactada · To</legend>
-      <label>To Radio (indicativo)<input id="toCall" value="DL1XYZ" autocomplete="off"></label>
-      <label>Fecha y hora del QSO<input type="datetime-local" id="qsoDate"></label>
-      <label>Frecuencia / Banda<input id="freq" value="14.250 MHz · 20 m" autocomplete="off"></label>
-      <label>Modo<input id="mode" value="SSB" autocomplete="off"></label>
-      <label>Reporte señal (RST / SNR)<input id="rst" value="59 · +12 dB" autocomplete="off"></label>
-      <label>Grid Locator / QTH<input id="grid" value="JN58AB · Múnich, Alemania" autocomplete="off"></label>
-      <label>Nota (opcional)<input id="note" value="TNX fer nice QSO, hope to see you again! 73" autocomplete="off"></label>
-    </fieldset>
-
-    <div class="btns">
-      <button id="btnPng">⬇ PNG</button>
-      <button id="btnPdf">⬇ PDF</button>
-    </div>
   </aside>
 
-  <!-- ============ PREVIEW ============ -->
+  <!-- ============ VISTA PREVIA + EXPORTACIÓN ============ -->
   <main class="stage">
     <div class="stage-head">
       <span class="t">VISTA PREVIA · TIEMPO REAL</span>
       <span class="badge">PRINT READY · 300 DPI</span>
     </div>
     <canvas id="canvas" width="1654" height="1063"></canvas>
-    <p class="hint">Hora del QSO registrada automáticamente en <b>UTC</b> · Versión Beta 1 🇵🇦</p>
+
+    <div class="export-bar">
+      <button id="btnPng" class="btn-export" type="button"><span class="ico">🖼</span> PNG</button>
+      <button id="btnPdf" class="btn-export btn-primary" type="button"><span class="ico">📄</span> PDF</button>
+      <button id="btnCopy" class="btn-export" type="button"><span class="ico">📋</span> Copiar</button>
+      <div class="share-wrap">
+        <button id="btnShare" class="btn-export" type="button"><span class="ico">📤</span> Compartir</button>
+        <div class="share-menu" id="shareMenu">
+          <button type="button" data-share="native"><span class="em">↗</span> Compartir imagen (nativo)</button>
+          <hr>
+          <button type="button" data-share="whatsapp"><span class="em">💬</span> WhatsApp</button>
+          <button type="button" data-share="telegram"><span class="em">✈</span> Telegram</button>
+          <button type="button" data-share="email"><span class="em">✉</span> Email</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">Hora del QSO registrada automáticamente en <b>UTC</b> · v 1.0 🇵🇦</p>
   </main>
+
+  <!-- ============ TARJETA HORIZONTAL: ESTACIÓN CONTACTADA ============ -->
+  <section class="contacted-panel" aria-label="Estación contactada y parámetros del QSO">
+    <div class="contacted-header">
+      <span class="flag-mini" aria-hidden="true">
+        <svg viewBox="0 0 100 67" xmlns="http://www.w3.org/2000/svg">
+          <rect width="50" height="33.5" fill="#fff"/>
+          <rect x="50" width="50" height="33.5" fill="#DA121A"/>
+          <rect y="33.5" width="50" height="33.5" fill="#003893"/>
+          <rect x="50" y="33.5" width="50" height="33.5" fill="#fff"/>
+          <polygon fill="#003893" points="25,7 27.6,13.5 34.5,13.5 28.9,17.6 31.1,24.3 25,20 18.9,24.3 21.1,17.6 15.5,13.5 22.4,13.5"/>
+          <polygon fill="#DA121A" points="75,40.5 77.6,47 84.5,47 78.9,51.1 81.1,57.8 75,53.5 68.9,57.8 71.1,51.1 65.5,47 72.4,47"/>
+        </svg>
+      </span>
+      <h2>Estación contactada · To Radio</h2>
+      <span class="badge-to">Parámetros del QSO</span>
+    </div>
+
+    <div class="contacted-fields">
+      <label>To Radio (indicativo)
+        <input id="toCall" value="DL1XYZ" autocomplete="off">
+      </label>
+
+      <label>Fecha y hora del QSO
+        <input type="datetime-local" id="qsoDate">
+      </label>
+
+      <label>Frecuencia
+        <div class="freq-inline">
+          <input id="freq" value="14.250" autocomplete="off" placeholder="Ej: 14.250">
+          <select id="freqUnit">
+            <option value="MHz" selected>MHz</option>
+            <option value="kHz">kHz</option>
+            <option value="GHz">GHz</option>
+            <option value="Hz">Hz</option>
+          </select>
+        </div>
+      </label>
+
+      <label>Banda
+        <select id="band">
+          <option value="">— Seleccionar banda —</option>
+          <optgroup label="LF · MF · HF">
+            <option value="2200 m (136 kHz)">2200 m · 136 kHz</option>
+            <option value="630 m (472 kHz)">630 m · 472 kHz</option>
+            <option value="160 m (1.8 MHz)">160 m · 1.8 MHz</option>
+            <option value="80 m (3.5 MHz)">80 m · 3.5 MHz</option>
+            <option value="60 m (5.3 MHz)">60 m · 5.3 MHz</option>
+            <option value="40 m (7 MHz)">40 m · 7 MHz</option>
+            <option value="30 m (10.1 MHz)">30 m · 10.1 MHz</option>
+            <option value="20 m (14 MHz)" selected>20 m · 14 MHz</option>
+            <option value="17 m (18.1 MHz)">17 m · 18.1 MHz</option>
+            <option value="15 m (21 MHz)">15 m · 21 MHz</option>
+            <option value="12 m (24.9 MHz)">12 m · 24.9 MHz</option>
+            <option value="10 m (28 MHz)">10 m · 28 MHz</option>
+            <option value="6 m (50 MHz)">6 m · 50 MHz</option>
+          </optgroup>
+          <optgroup label="VHF · UHF">
+            <option value="4 m (70 MHz)">4 m · 70 MHz</option>
+            <option value="2 m (144 MHz)">2 m · 144 MHz</option>
+            <option value="1.25 m (222 MHz)">1.25 m · 222 MHz</option>
+            <option value="70 cm (430 MHz)">70 cm · 430 MHz</option>
+            <option value="33 cm (902 MHz)">33 cm · 902 MHz</option>
+            <option value="23 cm (1.2 GHz)">23 cm · 1.2 GHz</option>
+            <option value="13 cm (2.3 GHz)">13 cm · 2.3 GHz</option>
+          </optgroup>
+          <optgroup label="SHF · Microondas">
+            <option value="9 cm (3.4 GHz)">9 cm · 3.4 GHz</option>
+            <option value="6 cm (5.6 GHz)">6 cm · 5.6 GHz</option>
+            <option value="3 cm (10 GHz)">3 cm · 10 GHz</option>
+            <option value="1.2 cm (24 GHz)">1.2 cm · 24 GHz</option>
+            <option value="6 mm (47 GHz)">6 mm · 47 GHz</option>
+            <option value="4 mm (76 GHz)">4 mm · 76 GHz</option>
+            <option value="2.5 mm (122 GHz)">2.5 mm · 122 GHz</option>
+            <option value="1.2 mm (248 GHz)">1.2 mm · 248 GHz</option>
+          </optgroup>
+        </select>
+      </label>
+
+      <label>Modo
+        <input id="mode" value="SSB" autocomplete="off">
+      </label>
+
+      <label>Reporte señal (RST / SNR)
+        <input id="rst" value="59 · +12 dB" autocomplete="off">
+      </label>
+
+      <label>Grid Locator / QTH
+        <input id="grid" value="JN58AB · Múnich, Alemania" autocomplete="off">
+      </label>
+
+      <label>Nota (opcional)
+        <input id="note" value="TNX fer nice QSO, hope to see you again! 73" autocomplete="off">
+      </label>
+    </div>
+  </section>
 
 </div>
 
+<footer class="site-footer">
+  Desarrollado por <strong>HP1CRM</strong> y potenciado con herramientas de IA. Panamá 2026. <span class="flag">🇵🇦</span>
+</footer>
+
 <script>
 /* =========================================================
-   LIENZO 140mm x 90mm @ 300 DPI  ·  PALETA PANAMÁ
-   (fija — el tema NO afecta el dibujo de la tarjeta)
+   LIENZO 140mm x 90mm @ 300 DPI · PALETA PANAMÁ
    ========================================================= */
 const W = 1654, H = 1063, LW = 600;
 const PAN_RED  = '#DA121A';
@@ -388,7 +662,7 @@ function drawStar(g, cx, cy, r, color){
   g.closePath(); g.fill();
 }
 
-/* ---------------- BANDERA DE PANAMÁ ---------------- */
+/* ---------------- BANDERA ---------------- */
 function drawPanamaFlag(g, x, y, w, h){
   const hw = w / 2, hh = h / 2;
   g.fillStyle = '#ffffff'; g.fillRect(x, y, hw, hh);
@@ -399,26 +673,19 @@ function drawPanamaFlag(g, x, y, w, h){
   drawStar(g, x + hw + hw * 0.5, y + hh + hh * 0.5, hw * 0.22, PAN_RED);
 }
 
-/* ---------------- LOGO O BANDERA (top-right del panel emisor) ---------------- */
+/* ---------------- LOGO O BANDERA ---------------- */
 function drawLogoOrFlag(g, x, y, w, h){
-  // Marco blanco con sombra (igual para ambos)
   g.save();
   g.shadowColor = 'rgba(0,0,0,0.32)';
-  g.shadowBlur = 10;
-  g.shadowOffsetY = 3;
+  g.shadowBlur = 10; g.shadowOffsetY = 3;
   g.fillStyle = 'rgba(255,255,255,0.97)';
   g.fillRect(x - 5, y - 5, w + 10, h + 10);
   g.restore();
 
   if (logoImage && logoImage.complete && logoImage.naturalWidth > 0){
-    // Dibujar logo ajustado con letterbox
     g.save();
-    g.beginPath();
-    g.rect(x, y, w, h);
-    g.clip();
-    g.fillStyle = '#ffffff';
-    g.fillRect(x, y, w, h);
-
+    g.beginPath(); g.rect(x, y, w, h); g.clip();
+    g.fillStyle = '#ffffff'; g.fillRect(x, y, w, h);
     const ia = logoImage.naturalWidth / logoImage.naturalHeight;
     const ba = w / h;
     let dw, dh, dx, dy;
@@ -429,13 +696,11 @@ function drawLogoOrFlag(g, x, y, w, h){
   } else {
     drawPanamaFlag(g, x, y, w, h);
   }
-
-  g.strokeStyle = 'rgba(0,0,0,0.14)';
-  g.lineWidth = 1;
+  g.strokeStyle = 'rgba(0,0,0,0.14)'; g.lineWidth = 1;
   g.strokeRect(x, y, w, h);
 }
 
-/* ---------------- FECHA / HORA UTC ---------------- */
+/* ---------------- FECHA / HORA ---------------- */
 const MES = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 function fmtDT(v){
   if (!v) return '—';
@@ -453,14 +718,24 @@ function localNow(){
 /* ---------------- DATOS ---------------- */
 function getData(){
   const v = id => (document.getElementById(id).value || '').trim();
+  const freqVal  = v('freq');
+  const unitVal  = v('freqUnit') || 'MHz';
+  const bandVal  = v('band');
+
+  const freqStr = freqVal ? `${freqVal} ${unitVal}` : '';
+  const freqBand = (freqStr && bandVal) ? `${freqStr} · ${bandVal}`
+                  : freqStr || bandVal || '—';
+
   return {
-    myCall  : v('myCall').toUpperCase()  || 'HP1ABC',
+    myCall  : v('myCall').toUpperCase()  || 'HP1CRM',
     myName  : v('myName')                || '—',
     myQth   : v('myQth')                 || '—',
     myGrid  : v('myGrid').toUpperCase()  || '—',
     toCall  : v('toCall').toUpperCase()  || '—',
     datetime: fmtDT(v('qsoDate')),
-    freq    : v('freq')                  || '—',
+    freq    : freqStr,
+    band    : bandVal,
+    freqBand: freqBand,
     mode    : v('mode').toUpperCase()    || '—',
     rst     : v('rst')                   || '—',
     grid    : v('grid')                  || '—',
@@ -469,7 +744,7 @@ function getData(){
 }
 
 /* =========================================================
-   RENDER DE LA TARJETA (colores FIJOS)
+   RENDER DE LA TARJETA
    ========================================================= */
 function render(){
   const d  = getData();
@@ -492,13 +767,11 @@ function render(){
 
   g.save();
   g.beginPath(); g.rect(0, 0, LW, H); g.clip();
-  g.strokeStyle = 'rgba(255,255,255,0.07)';
-  g.lineWidth = 2;
+  g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 2;
   for (let r = 130; r <= 1100; r += 78){
     g.beginPath(); g.arc(-100, H + 100, r, 0, Math.PI * 2); g.stroke();
   }
-  g.strokeStyle = 'rgba(255,255,255,0.04)';
-  g.lineWidth = 1;
+  g.strokeStyle = 'rgba(255,255,255,0.04)'; g.lineWidth = 1;
   for (let x = 0; x < LW; x += 46){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 250); g.stroke(); }
   for (let y = 0; y < 250; y += 46){ g.beginPath(); g.moveTo(0, y); g.lineTo(LW, y); g.stroke(); }
   g.restore();
@@ -514,8 +787,6 @@ function render(){
   const PAD = 68;
 
   drawSpaced(g, 'REPÚBLICA DE PANAMÁ', PAD, 108, 'rgba(255,255,255,0.65)', 17, 3.5);
-
-  /* Logo (o bandera si no hay) en top-right */
   drawLogoOrFlag(g, LW - PAD - 132, 82, 132, 88);
 
   const csSize = fit(g, d.myCall, LW - PAD * 2, 132, '700', 'Oswald');
@@ -552,18 +823,15 @@ function render(){
   g.fillText('TNX & 73', PAD, 920);
   drawSpaced(g, 'VIVA PANAMÁ', PAD, 1000, '#ff6b73', 16, 4);
 
-  /* Estampa bandera inferior (siempre bandera) */
   const fx = LW - PAD - 176, fy = 826, fw = 160, fh = 107;
   g.save();
   g.shadowColor = 'rgba(0,0,0,0.45)';
-  g.shadowBlur = 14;
-  g.shadowOffsetY = 4;
+  g.shadowBlur = 14; g.shadowOffsetY = 4;
   g.fillStyle = 'rgba(255,255,255,0.96)';
   g.fillRect(fx - 7, fy - 7, fw + 14, fh + 14);
   g.restore();
   drawPanamaFlag(g, fx, fy, fw, fh);
-  g.strokeStyle = 'rgba(0,0,0,0.15)';
-  g.lineWidth = 1;
+  g.strokeStyle = 'rgba(0,0,0,0.15)'; g.lineWidth = 1;
   g.strokeRect(fx, fy, fw, fh);
 
   /* ---------- PANEL DERECHO ---------- */
@@ -577,17 +845,14 @@ function render(){
   const RIGHT = W - 70;
   const CW    = RIGHT - X;
 
-  /* mini bandera superior derecha del panel blanco */
   g.save();
   g.shadowColor = 'rgba(0,0,0,0.18)';
-  g.shadowBlur = 10;
-  g.shadowOffsetY = 2;
+  g.shadowBlur = 10; g.shadowOffsetY = 2;
   g.fillStyle = '#ffffff';
   g.fillRect(RIGHT - 152, 70, 160, 106);
   g.restore();
   drawPanamaFlag(g, RIGHT - 146, 76, 148, 95);
-  g.strokeStyle = 'rgba(0,0,0,0.12)';
-  g.lineWidth = 1;
+  g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1;
   g.strokeRect(RIGHT - 146, 76, 148, 95);
 
   g.fillStyle = PAN_NAVY;
@@ -614,7 +879,7 @@ function render(){
   const c1 = X, c2 = X + colW + 42;
 
   field(g, c1, 498, colW, 'FECHA Y HORA (UTC)',        d.datetime);
-  field(g, c2, 498, colW, 'FRECUENCIA / BANDA',        d.freq);
+  field(g, c2, 498, colW, 'FRECUENCIA / BANDA',        d.freqBand);
   field(g, c1, 628, colW, 'MODO',                      d.mode);
   field(g, c2, 628, colW, 'REPORTE SEÑAL (RST / SNR)', d.rst);
   field(g, c1, 758, CW,   'GRID LOCATOR / QTH',        d.grid);
@@ -649,8 +914,7 @@ function render(){
   g.fillText(`${d.myCall}  ·  ${d.myGrid}`, RIGHT, H - SH + 70);
   g.textAlign = 'left';
 
-  g.strokeStyle = 'rgba(0,0,0,0.08)';
-  g.lineWidth = 2;
+  g.strokeStyle = 'rgba(0,0,0,0.08)'; g.lineWidth = 2;
   g.strokeRect(1, 1, W - 2, H - 2);
 }
 
@@ -693,10 +957,75 @@ function downloadPDF(){
 }
 
 /* =========================================================
-   SISTEMA DE TEMA (claro/oscuro + auto)
+   COPIAR IMAGEN
+   ========================================================= */
+async function copyImageToClipboard(){
+  const cv = document.getElementById('canvas');
+  return new Promise((resolve, reject) => {
+    cv.toBlob(async blob => {
+      try{
+        if (!navigator.clipboard || !window.ClipboardItem){
+          throw new Error('Clipboard API no disponible');
+        }
+        await navigator.clipboard.write([ new ClipboardItem({ 'image/png': blob }) ]);
+        resolve(true);
+      }catch(e){ reject(e); }
+    }, 'image/png');
+  });
+}
+
+async function handleCopy(){
+  try{
+    await copyImageToClipboard();
+    showToast('✓ Imagen copiada al portapapeles', 'success');
+  }catch(e){
+    showToast('Este navegador no permite copiar imágenes. Descarga el PNG.', 'error');
+  }
+}
+
+/* =========================================================
+   COMPARTIR
+   ========================================================= */
+async function handleShare(platform){
+  const d = getData();
+  const text = `QSL Card · ${d.myCall} → ${d.toCall}\n${d.datetime}\n${d.freqBand} · ${d.mode} · ${d.rst}`;
+
+  if (platform === 'native'){
+    const cv = document.getElementById('canvas');
+    cv.toBlob(async blob => {
+      const file = new File([blob], safeName() + '.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })){
+        try{
+          await navigator.share({ files: [file], title: 'Tarjeta QSL', text });
+          showToast('✓ Compartido', 'success');
+        }catch(err){
+          if (err.name !== 'AbortError') showToast('No se pudo abrir el menú de compartir.', 'error');
+        }
+      } else {
+        showToast('Compartir nativo no disponible. Usa WhatsApp/Telegram.', 'error');
+      }
+    }, 'image/png');
+    return;
+  }
+
+  let copied = false;
+  try{ await copyImageToClipboard(); copied = true; } catch(e){}
+
+  let url = '';
+  if (platform === 'whatsapp')       url = 'https://wa.me/?text=' + encodeURIComponent(text);
+  else if (platform === 'telegram')  url = 'https://t.me/share/url?url=' + encodeURIComponent('') + '&text=' + encodeURIComponent(text);
+  else if (platform === 'email')     url = 'mailto:?subject=' + encodeURIComponent('Tarjeta QSL ' + d.myCall) + '&body=' + encodeURIComponent(text);
+
+  if (url) window.open(url, '_blank', 'noopener');
+
+  if (copied) showToast('Imagen copiada. Pégala en el chat.', 'success');
+  else if (platform !== 'email') showToast('Imagen no copiada. Descarga el PNG y adjúntalo.', 'error');
+}
+
+/* =========================================================
+   TEMA
    ========================================================= */
 const THEME_KEY = 'qsl-theme';
-
 function applyTheme(theme){
   document.documentElement.setAttribute('data-theme', theme);
   const btn = document.getElementById('themeToggle');
@@ -706,19 +1035,15 @@ function applyTheme(theme){
     btn.title = btn.getAttribute('aria-label');
   }
 }
-
 function toggleTheme(){
   const cur = document.documentElement.getAttribute('data-theme') || 'dark';
   const next = cur === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+  try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
   applyTheme(next);
 }
-
-// Reflejar icono correcto al cargar
 (function initThemeUI(){
   const cur = document.documentElement.getAttribute('data-theme') || 'dark';
   applyTheme(cur);
-  // Seguir cambios del sistema si el usuario no ha forzado tema
   if (window.matchMedia){
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const handler = (e) => {
@@ -732,73 +1057,64 @@ function toggleTheme(){
 })();
 
 /* =========================================================
-   LOGO: carga y limpieza
+   LOGO
    ========================================================= */
 function updateLogoUI(){
   const info = document.getElementById('logoInfo');
-  if (logoImage){
-    info.style.display = 'flex';
-  } else {
-    info.style.display = 'none';
-    document.getElementById('logoFile').value = '';
-  }
+  if (logoImage){ info.style.display = 'flex'; }
+  else { info.style.display = 'none'; document.getElementById('logoFile').value = ''; }
 }
 
 document.getElementById('logoFile').addEventListener('change', function(e){
   const file = e.target.files[0];
-  if (!file){
-    logoImage = null;
-    updateLogoUI();
-    render();
-    return;
-  }
+  if (!file){ logoImage = null; updateLogoUI(); render(); return; }
   if (!file.type || !file.type.startsWith('image/')){
-    alert('Por favor selecciona un archivo de imagen (PNG o JPG).');
-    e.target.value = '';
-    logoImage = null;
-    updateLogoUI();
-    render();
-    return;
+    showToast('Selecciona un archivo de imagen válido.', 'error');
+    e.target.value = ''; logoImage = null; updateLogoUI(); render(); return;
   }
   const reader = new FileReader();
   reader.onload = function(ev){
     const img = new Image();
-    img.onload = function(){
-      logoImage = img;
-      updateLogoUI();
-      render();
-    };
-    img.onerror = function(){
-      alert('No se pudo cargar la imagen.');
-      logoImage = null;
-      updateLogoUI();
-      render();
-    };
+    img.onload = function(){ logoImage = img; updateLogoUI(); render(); };
+    img.onerror = function(){ showToast('No se pudo cargar la imagen.', 'error'); logoImage = null; updateLogoUI(); render(); };
     img.src = ev.target.result;
   };
   reader.readAsDataURL(file);
 });
 
 document.getElementById('logoClear').addEventListener('click', function(){
-  logoImage = null;
-  updateLogoUI();
-  render();
+  logoImage = null; updateLogoUI(); render();
 });
 
 /* =========================================================
-   INIT GENERAL
+   TOAST
    ========================================================= */
-const IDS = ['myCall','myName','myQth','myGrid','toCall','qsoDate','freq','mode','rst','grid','note'];
+let toastEl = null, toastTimer = null;
+function showToast(msg, type){
+  if (!toastEl){
+    toastEl = document.createElement('div');
+    toastEl.className = 'toast';
+    document.body.appendChild(toastEl);
+  }
+  toastEl.className = 'toast ' + (type || 'info');
+  toastEl.textContent = msg;
+  requestAnimationFrame(() => toastEl.classList.add('show'));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+const IDS = ['myCall','myName','myQth','myGrid','toCall','qsoDate','freq','freqUnit','band','mode','rst','grid','note'];
 
 document.getElementById('qsoDate').value = localNow();
 
 let timer = null;
-function scheduleRender(){
-  clearTimeout(timer);
-  timer = setTimeout(render, 60);
-}
+function scheduleRender(){ clearTimeout(timer); timer = setTimeout(render, 60); }
 IDS.forEach(id => {
   const el = document.getElementById(id);
+  if (!el) return;
   el.addEventListener('input', scheduleRender);
   el.addEventListener('change', scheduleRender);
 });
@@ -806,8 +1122,23 @@ IDS.forEach(id => {
 document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 document.getElementById('btnPng').addEventListener('click', downloadPNG);
 document.getElementById('btnPdf').addEventListener('click', downloadPDF);
+document.getElementById('btnCopy').addEventListener('click', handleCopy);
 
-/* Cargar tipografías antes de dibujar */
+const shareMenu = document.getElementById('shareMenu');
+document.getElementById('btnShare').addEventListener('click', (e) => {
+  e.stopPropagation();
+  shareMenu.classList.toggle('open');
+});
+shareMenu.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-share]');
+  if (!btn) return;
+  shareMenu.classList.remove('open');
+  handleShare(btn.dataset.share);
+});
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.share-wrap')) shareMenu.classList.remove('open');
+});
+
 (async function init(){
   render();
   try{
