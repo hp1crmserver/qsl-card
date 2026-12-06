@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QSL Generator · Panamá Edition v 1.0</title>
+<title>QSL Generator · Panamá Edition v 1.1</title>
 
 <script>
 (function(){
@@ -22,12 +22,7 @@
 
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-
-  :root{
-    --pan-red:#DA121A;
-    --pan-blue:#003893;
-    --pan-navy:#002B5C;
-  }
+  :root{ --pan-red:#DA121A; --pan-blue:#003893; --pan-navy:#002B5C; }
 
   [data-theme="dark"]{
     --bg-base:#070c15;
@@ -36,26 +31,19 @@
     --panel-bg:linear-gradient(180deg,#111c2e,#0c1523);
     --panel-border:#1e2b42;
     --panel-shadow:0 20px 50px rgba(0,0,0,.45);
-    --text:#e8eef8;
-    --muted:#8ea1bd;
-    --input-bg:#0a1220;
-    --input-border:#22304a;
-    --input-text:#e8eef8;
-    --input-focus-bg:#0d1727;
-    --stage-bg:#0b1320;
-    --stage-border:#1e2b42;
+    --text:#e8eef8; --muted:#8ea1bd;
+    --input-bg:#0a1220; --input-border:#22304a;
+    --input-text:#e8eef8; --input-focus-bg:#0d1727;
+    --stage-bg:#0b1320; --stage-border:#1e2b42;
     --stage-shadow:0 20px 60px rgba(0,0,0,.5);
     --hint:#5f7291;
     --btn-ghost-bg:linear-gradient(180deg,#1c2c46,#152238);
-    --btn-ghost-border:#2a3d5c;
-    --btn-ghost-color:#dbe7fa;
+    --btn-ghost-border:#2a3d5c; --btn-ghost-color:#dbe7fa;
     --toggle-bg:rgba(255,255,255,0.08);
     --toggle-bg-hover:rgba(255,255,255,0.16);
     --canvas-shadow:0 26px 70px rgba(0,0,0,.65);
-    --file-text:#8ea1bd;
-    --toast-bg:#0d2444;
+    --file-text:#8ea1bd; --toast-bg:#0d2444;
   }
-
   [data-theme="light"]{
     --bg-base:#eef2f8;
     --bg-glow-red:rgba(218,18,26,0.07);
@@ -63,24 +51,18 @@
     --panel-bg:linear-gradient(180deg,#ffffff,#f5f8fc);
     --panel-border:#d8e0ec;
     --panel-shadow:0 20px 50px rgba(15,42,82,.10);
-    --text:#0f2a52;
-    --muted:#5b7291;
-    --input-bg:#ffffff;
-    --input-border:#c9d4e2;
-    --input-text:#0f2a52;
-    --input-focus-bg:#ffffff;
-    --stage-bg:#dfe7f2;
-    --stage-border:#d8e0ec;
+    --text:#0f2a52; --muted:#5b7291;
+    --input-bg:#ffffff; --input-border:#c9d4e2;
+    --input-text:#0f2a52; --input-focus-bg:#ffffff;
+    --stage-bg:#dfe7f2; --stage-border:#d8e0ec;
     --stage-shadow:0 20px 60px rgba(15,42,82,.12);
     --hint:#5b7291;
     --btn-ghost-bg:linear-gradient(180deg,#f0f4fa,#e2e9f4);
-    --btn-ghost-border:#c9d4e2;
-    --btn-ghost-color:#0f2a52;
+    --btn-ghost-border:#c9d4e2; --btn-ghost-color:#0f2a52;
     --toggle-bg:rgba(15,42,82,0.06);
     --toggle-bg-hover:rgba(15,42,82,0.13);
     --canvas-shadow:0 26px 70px rgba(15,42,82,.22);
-    --file-text:#5b7291;
-    --toast-bg:#0d2444;
+    --file-text:#5b7291; --toast-bg:#0d2444;
   }
 
   body{
@@ -95,27 +77,16 @@
   }
 
   .app{
-    display:grid;
-    grid-template-columns:392px 1fr;
-    gap:22px;
-    max-width:1680px;
-    margin: 0 auto;
-    padding: 26px;
-    align-items:start;
-    flex: 1;
-    width: 100%;
+    display:grid; grid-template-columns:392px 1fr;
+    gap:22px; max-width:1680px; margin:0 auto;
+    padding:26px; align-items:start; flex:1; width:100%;
   }
-  @media(max-width:1020px){
-    .app{grid-template-columns:1fr; padding:16px}
-  }
+  @media(max-width:1020px){ .app{grid-template-columns:1fr; padding:16px} }
 
-  /* ---------- PANEL BASE (izquierdo y horizontal) ---------- */
   .panel, .contacted-panel{
-    background:var(--panel-bg);
-    border:1px solid var(--panel-border);
+    background:var(--panel-bg); border:1px solid var(--panel-border);
     border-radius:18px; padding:22px;
-    box-shadow:var(--panel-shadow);
-    position:relative; overflow:hidden;
+    box-shadow:var(--panel-shadow); position:relative; overflow:hidden;
     transition: background .3s, border-color .3s, box-shadow .3s;
   }
   .panel::before, .contacted-panel::before{
@@ -123,124 +94,105 @@
     background:linear-gradient(90deg,var(--pan-red) 0%,var(--pan-red) 33%,#fff 33%,#fff 66%,var(--pan-blue) 66%,var(--pan-blue) 100%);
   }
 
-  /* ---------- TARJETA HORIZONTAL CONTACTED ---------- */
-  .contacted-panel{
-    grid-column: 1 / -1;
-    padding: 22px 24px;
-  }
-
+  .contacted-panel{ grid-column:1 / -1; padding:22px 24px; }
   .contacted-header{
-    display:flex;
-    align-items:center;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(218,18,26,.22);
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:16px; padding-bottom:10px;
+    border-bottom:1px solid rgba(218,18,26,.22);
   }
   .contacted-header .flag-mini{
-    width: 26px; height: 18px;
-    border-radius: 3px;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,.25);
-    flex-shrink: 0;
-    display: inline-flex;
+    width:26px; height:18px; border-radius:3px;
+    overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.25);
+    flex-shrink:0; display:inline-flex;
   }
   .contacted-header .flag-mini svg{ width:100%; height:100%; display:block; }
   .contacted-header h2{
-    font-family:'Oswald',sans-serif;
-    font-size: 13.5px;
-    letter-spacing: 2.2px;
-    color: var(--pan-red);
-    text-transform: uppercase;
-    font-weight: 600;
-    line-height: 1;
+    font-family:'Oswald',sans-serif; font-size:13.5px;
+    letter-spacing:2.2px; color:var(--pan-red);
+    text-transform:uppercase; font-weight:600; line-height:1;
   }
   .contacted-header .badge-to{
-    margin-left: auto;
-    font-family:'Oswald',sans-serif;
-    font-size: 10px;
-    letter-spacing: 1.4px;
-    color: var(--muted);
-    text-transform: uppercase;
-    font-weight: 600;
+    margin-left:auto; font-family:'Oswald',sans-serif; font-size:10px;
+    letter-spacing:1.4px; color:var(--muted);
+    text-transform:uppercase; font-weight:600;
   }
 
   .contacted-fields{
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px 18px;
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    gap:14px 18px;
   }
-  @media(max-width:1200px){
-    .contacted-fields{ grid-template-columns: repeat(2, 1fr); }
-  }
-  @media(max-width:600px){
-    .contacted-fields{ grid-template-columns: 1fr; }
-  }
+  @media(max-width:1200px){ .contacted-fields{ grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px){ .contacted-fields{ grid-template-columns:1fr; } }
 
-  /* ---------- TEMA TOGGLE ---------- */
   .theme-toggle{
     position:absolute; top:20px; right:20px;
     width:40px; height:40px; border-radius:50%;
-    background:var(--toggle-bg);
-    border:1px solid var(--panel-border);
-    color:var(--text);
-    font-size:18px; cursor:pointer;
+    background:var(--toggle-bg); border:1px solid var(--panel-border);
+    color:var(--text); font-size:18px; cursor:pointer;
     display:flex; align-items:center; justify-content:center;
-    z-index:5; transition:.2s;
-    padding:0; text-transform:none; letter-spacing:0;
-    font-family:inherit; font-weight:400;
+    z-index:5; transition:.2s; padding:0; text-transform:none;
+    letter-spacing:0; font-family:inherit; font-weight:400;
   }
   .theme-toggle:hover{ background:var(--toggle-bg-hover); transform:scale(1.08); }
-  .theme-toggle:active{ transform:scale(.96); }
 
-  .brand{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;flex-wrap:wrap;padding-right:46px}
-  .brand h1{font-family:'Oswald',sans-serif;font-size:30px;letter-spacing:1px;font-weight:700}
+  .brand{display:flex; align-items:baseline; gap:10px; margin-bottom:4px; flex-wrap:wrap; padding-right:46px}
+  .brand h1{font-family:'Oswald',sans-serif; font-size:30px; letter-spacing:1px; font-weight:700}
   .brand h1 span{color:var(--pan-red)}
-  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--pan-red);box-shadow:0 0 14px var(--pan-red);transform:translateY(-4px)}
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--pan-red);
+    box-shadow:0 0 14px var(--pan-red); transform:translateY(-4px)}
   .version-tag{
-    font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:1.5px;
-    background:var(--pan-red);color:#fff;padding:2px 8px;border-radius:10px;
-    font-weight:700;transform:translateY(-2px);
+    font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:1.5px;
+    background:var(--pan-red); color:#fff; padding:2px 8px; border-radius:10px;
+    font-weight:700; transform:translateY(-2px);
   }
-  .flag-emoji{font-size:20px;transform:translateY(2px)}
-  .sub{font-size:12.5px;color:var(--muted);letter-spacing:.4px;margin-bottom:18px}
-  .sub b{color:var(--pan-red);font-weight:600}
+  .flag-emoji{font-size:20px; transform:translateY(2px)}
+  .sub{font-size:12.5px; color:var(--muted); letter-spacing:.4px; margin-bottom:14px}
+  .sub b{color:var(--pan-red); font-weight:600}
 
-  fieldset{border:none;margin-bottom:16px}
-  legend{
-    font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2.2px;
-    color:var(--pan-red);text-transform:uppercase;margin-bottom:10px;
-    padding-bottom:6px;border-bottom:1px solid rgba(218,18,26,.22);width:100%;
+  .btn-clear{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:11px 14px; margin-bottom:16px;
+    background:transparent; color:var(--muted);
+    border:1px dashed var(--input-border); border-radius:10px;
+    font-family:'Oswald',sans-serif; font-size:12px;
+    letter-spacing:1.2px; text-transform:uppercase;
+    font-weight:600; cursor:pointer; transition:all .18s;
   }
-  label{display:block;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
-        color:var(--muted);font-weight:600;margin-bottom:0}
+  .btn-clear:hover{
+    border-color:var(--pan-red); color:var(--pan-red);
+    background:rgba(218,18,26,.06);
+  }
+  .btn-clear:active{ transform:scale(.98); }
+
+  fieldset{border:none; margin-bottom:16px}
+  legend{
+    font-family:'Oswald',sans-serif; font-size:12px; letter-spacing:2.2px;
+    color:var(--pan-red); text-transform:uppercase;
+    margin-bottom:10px; padding-bottom:6px;
+    border-bottom:1px solid rgba(218,18,26,.22); width:100%;
+  }
+  label{display:block; font-size:11px; letter-spacing:1.1px;
+    text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:10px}
 
   input, select{
-    display:block;width:100%;margin-top:5px;
-    background:var(--input-bg);
-    border:1px solid var(--input-border);
-    border-radius:9px;
-    padding:9px 11px;color:var(--input-text);
-    font-family:inherit;font-size:14px;
-    font-weight:500;letter-spacing:.3px;transition:.15s;outline:none;
+    display:block; width:100%; margin-top:5px;
+    background:var(--input-bg); border:1px solid var(--input-border);
+    border-radius:9px; padding:9px 11px; color:var(--input-text);
+    font-family:inherit; font-size:14px; font-weight:500;
+    letter-spacing:.3px; transition:.15s; outline:none;
   }
   select{
-    padding-right:32px;
-    cursor:pointer;
-    appearance:none;
-    -webkit-appearance:none;
-    -moz-appearance:none;
-    background-repeat:no-repeat;
-    background-position:right 12px center;
+    padding-right:32px; cursor:pointer;
+    appearance:none; -webkit-appearance:none; -moz-appearance:none;
+    background-repeat:no-repeat; background-position:right 12px center;
     background-size:11px 7px;
     background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238ea1bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
   }
   [data-theme="light"] select{
     background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235b7291' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
   }
-  select option{ background: var(--input-bg); color: var(--input-text); }
-  select optgroup{ background: var(--input-bg); color: var(--muted); font-weight:700; }
-
+  select option{ background:var(--input-bg); color:var(--input-text); }
+  select optgroup{ background:var(--input-bg); color:var(--muted); font-weight:700; }
   input:focus, select:focus{
     border-color:var(--pan-red);
     box-shadow:0 0 0 3px rgba(218,18,26,.15);
@@ -249,9 +201,7 @@
   [data-theme="dark"] input[type="datetime-local"]{color-scheme:dark}
   [data-theme="light"] input[type="datetime-local"]{color-scheme:light}
 
-  input[type="file"]{
-    padding:8px; font-size:11px; cursor:pointer; color:var(--file-text);
-  }
+  input[type="file"]{ padding:8px; font-size:11px; cursor:pointer; color:var(--file-text); }
   input[type="file"]::file-selector-button{
     background:var(--pan-red); color:#fff; border:none;
     padding:7px 14px; border-radius:7px;
@@ -261,182 +211,130 @@
   }
   input[type="file"]::file-selector-button:hover{ filter:brightness(1.12); }
 
-  .logo-info{
-    display:none; align-items:center; gap:10px;
-    margin-top:8px; margin-bottom:10px;
-  }
+  .logo-info{ display:none; align-items:center; gap:10px;
+    margin-top:8px; margin-bottom:10px; }
   .logo-chip{
     display:inline-flex; align-items:center; gap:5px;
     font-size:11px; color:var(--pan-red); font-weight:600;
-    letter-spacing:.4px;
-    background:rgba(218,18,26,0.10);
+    letter-spacing:.4px; background:rgba(218,18,26,0.10);
     padding:4px 9px; border-radius:6px;
   }
   .logo-info button{
-    font-family:'Inter',sans-serif;
-    font-size:10px; font-weight:600;
-    letter-spacing:.4px;
-    padding:5px 10px;
-    text-transform:none;
-    border-radius:6px;
-    background:transparent;
-    border:1px solid var(--input-border);
-    color:var(--muted);
-    cursor:pointer; transition:.15s;
-    line-height:1;
+    font-family:'Inter',sans-serif; font-size:10px; font-weight:600;
+    letter-spacing:.4px; padding:5px 10px;
+    text-transform:none; border-radius:6px;
+    background:transparent; border:1px solid var(--input-border);
+    color:var(--muted); cursor:pointer; transition:.15s; line-height:1;
   }
-  .logo-info button:hover{
-    border-color:var(--pan-red); color:var(--pan-red);
+  .logo-info button:hover{ border-color:var(--pan-red); color:var(--pan-red); }
+
+  .freq-inline{ display:flex; gap:6px; margin-top:5px; }
+  .freq-inline input{ flex:1 1 auto; margin-top:0; min-width:0; }
+  .freq-inline select{ width:88px; flex:0 0 88px; margin-top:0; }
+
+  .dt-row{ display:flex; gap:6px; margin-top:5px; align-items:stretch; }
+  .dt-row input{ margin-top:0; flex:1; }
+  .btn-mini{
+    padding:0 12px; background:var(--toggle-bg); color:var(--muted);
+    border:1px solid var(--input-border); border-radius:9px;
+    font-family:'Inter',sans-serif; font-size:11px; font-weight:600;
+    cursor:pointer; text-transform:none; letter-spacing:0;
+    transition:.15s; white-space:nowrap;
+  }
+  .btn-mini:hover{
+    background:var(--toggle-bg-hover); color:var(--pan-red);
+    border-color:var(--pan-red);
   }
 
-  /* ---------- FRECUENCIA INLINE ---------- */
-  .freq-inline{
-    display: flex;
-    gap: 6px;
-    margin-top: 5px;
-  }
-  .freq-inline input{ flex: 1 1 auto; margin-top: 0; min-width: 0; }
-  .freq-inline select{ width: 88px; flex: 0 0 88px; margin-top: 0; }
-
-  /* ---------- STAGE ---------- */
   .stage{
-    background:var(--stage-bg);
-    border:1px solid var(--stage-border);
+    background:var(--stage-bg); border:1px solid var(--stage-border);
     border-radius:18px; padding:18px;
     box-shadow:var(--stage-shadow);
     transition: background .3s, border-color .3s, box-shadow .3s;
   }
-  .stage-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:0 4px}
-  .stage-head .t{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:2.4px;color:var(--muted)}
+  .stage-head{display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:14px; padding:0 4px}
+  .stage-head .t{font-family:'Oswald',sans-serif; font-size:13px;
+    letter-spacing:2.4px; color:var(--muted)}
   .stage-head .badge{
-    font-size:10.5px;letter-spacing:1.6px;font-weight:700;color:#fff;
-    background:linear-gradient(90deg,var(--pan-red),#b30812);border-radius:20px;
-    padding:4px 12px;box-shadow:0 2px 10px rgba(218,18,26,.4);
-  }
-  canvas#canvas{
-    width:100%;height:auto;display:block;border-radius:10px;
-    box-shadow:var(--canvas-shadow);
-    transition: box-shadow .3s;
+    font-size:10.5px; letter-spacing:1.6px; font-weight:700; color:#fff;
+    background:linear-gradient(90deg,var(--pan-red),#b30812);
+    border-radius:20px; padding:4px 12px;
+    box-shadow:0 2px 10px rgba(218,18,26,.4);
   }
 
-  /* ---------- BARRA DE EXPORTACIÓN ---------- */
+  canvas#canvas{
+    width:100%; height:auto; display:block; border-radius:10px;
+    box-shadow:var(--canvas-shadow); transition: box-shadow .3s;
+  }
+
   .export-bar{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:18px;
-    justify-content:center;
-    align-items:center;
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:18px; justify-content:center; align-items:center;
   }
   .btn-export{
-    font-family:'Oswald',sans-serif;
-    font-size:14px;
-    letter-spacing:1.2px;
-    font-weight:600;
-    padding:12px 20px;
-    border-radius:10px;
-    background:var(--btn-ghost-bg);
-    color:var(--btn-ghost-color);
+    font-family:'Oswald',sans-serif; font-size:14px;
+    letter-spacing:1.2px; font-weight:600;
+    padding:12px 20px; border-radius:10px;
+    background:var(--btn-ghost-bg); color:var(--btn-ghost-color);
     border:1px solid var(--btn-ghost-border);
-    cursor:pointer;
-    transition:.18s;
+    cursor:pointer; transition:.18s;
     text-transform:uppercase;
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    line-height:1;
+    display:inline-flex; align-items:center; gap:7px; line-height:1;
   }
   .btn-export:hover{ filter:brightness(1.15); transform:translateY(-1px); }
   .btn-export:active{ transform:translateY(0) scale(.98); }
   .btn-export .ico{ font-size:16px; line-height:1; }
   .btn-primary{
-    background:linear-gradient(180deg,#f43a44,#b30812);
-    color:#fff;
-    border-color:transparent;
-    box-shadow:0 6px 20px rgba(218,18,26,.35);
+    background:linear-gradient(180deg,#f43a44,#b30812); color:#fff;
+    border-color:transparent; box-shadow:0 6px 20px rgba(218,18,26,.35);
   }
   .btn-primary:hover{ filter:brightness(1.1); }
 
-  /* ---------- SHARE MENU ---------- */
   .share-wrap{ position:relative; display:inline-block; }
   .share-menu{
-    display:none;
-    position:absolute;
-    bottom:calc(100% + 10px);
-    right:0;
-    background:var(--panel-bg);
-    border:1px solid var(--panel-border);
-    border-radius:12px;
-    padding:6px;
-    min-width:230px;
-    max-width:calc(100vw - 32px);
-    z-index:100;
+    display:none; position:absolute; bottom:calc(100% + 10px); right:0;
+    background:var(--panel-bg); border:1px solid var(--panel-border);
+    border-radius:12px; padding:6px; min-width:230px;
+    max-width:calc(100vw - 32px); z-index:100;
     box-shadow:0 12px 30px rgba(0,0,0,.35);
-    flex-direction:column;
-    gap:2px;
+    flex-direction:column; gap:2px;
   }
   .share-menu.open{ display:flex; }
   .share-menu button{
-    font-family:'Inter',sans-serif;
-    font-size:13px;
-    font-weight:500;
-    letter-spacing:0;
-    padding:10px 14px;
-    border-radius:8px;
-    background:transparent;
-    color:var(--text);
-    border:none;
-    text-align:left;
-    cursor:pointer;
-    text-transform:none;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    width:100%;
-    transition:.12s;
-    line-height:1.2;
+    font-family:'Inter',sans-serif; font-size:13px; font-weight:500;
+    letter-spacing:0; padding:10px 14px; border-radius:8px;
+    background:transparent; color:var(--text); border:none;
+    text-align:left; cursor:pointer; text-transform:none;
+    display:flex; align-items:center; gap:10px; width:100%;
+    transition:.12s; line-height:1.2;
   }
   .share-menu button:hover{ background:var(--toggle-bg-hover); }
   .share-menu button .em{ font-size:16px; }
   .share-menu hr{ border:none; border-top:1px solid var(--panel-border); margin:4px 0; }
 
-  .hint{margin-top:12px;font-size:11.5px;color:var(--hint);letter-spacing:.3px;text-align:center}
+  .hint{margin-top:12px; font-size:11.5px; color:var(--hint);
+    letter-spacing:.3px; text-align:center}
   .hint b{color:var(--pan-red)}
 
-  /* ---------- FOOTER ---------- */
   .site-footer{
-    text-align:center;
-    padding:24px 16px 36px;
-    font-size:12.5px;
-    color:var(--muted);
-    letter-spacing:.4px;
-    line-height:1.7;
-    border-top:1px solid var(--panel-border);
-    margin-top:10px;
+    text-align:center; padding:24px 16px 36px;
+    font-size:12.5px; color:var(--muted); letter-spacing:.4px;
+    line-height:1.7; border-top:1px solid var(--panel-border); margin-top:10px;
   }
   .site-footer strong{ color: var(--pan-red); font-weight: 700; }
   .site-footer .flag{ font-size:14px; }
 
-  /* ---------- TOAST ---------- */
   .toast{
-    position:fixed;
-    bottom:30px;
-    left:50%;
+    position:fixed; bottom:30px; left:50%;
     transform:translateX(-50%) translateY(20px);
-    background:var(--toast-bg);
-    color:#fff;
-    padding:12px 22px;
-    border-radius:10px;
-    font-size:13px;
-    font-weight:500;
+    background:var(--toast-bg); color:#fff;
+    padding:12px 22px; border-radius:10px;
+    font-size:13px; font-weight:500;
     box-shadow:0 8px 24px rgba(0,0,0,.4);
-    opacity:0;
-    transition:.3s;
-    z-index:9999;
-    pointer-events:none;
-    border:1px solid rgba(255,255,255,.1);
-    max-width:calc(100vw - 32px);
-    text-align:center;
+    opacity:0; transition:.3s; z-index:9999;
+    pointer-events:none; border:1px solid rgba(255,255,255,.1);
+    max-width:calc(100vw - 32px); text-align:center;
   }
   .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
   .toast.error{ background:#8a1219; }
@@ -447,24 +345,26 @@
 
 <div class="app">
 
-  <!-- ============ PANEL IZQUIERDO: MI ESTACIÓN ============ -->
+  <!-- ============ PANEL MI ESTACIÓN ============ -->
   <aside class="panel">
     <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema" type="button">🌙</button>
 
     <div class="brand">
       <span class="dot"></span>
       <h1>QSL <span>GEN</span></h1>
-      <span class="version-tag">v 1.0</span>
+      <span class="version-tag">v 1.1</span>
       <span class="flag-emoji">🇵🇦</span>
     </div>
     <p class="sub">Panamá Edition · <b>140 × 90 mm</b> · 300 DPI</p>
 
+    <button class="btn-clear" id="btnClear" type="button">🧹 Limpiar campos</button>
+
     <fieldset>
       <legend>Mi estación · From</legend>
-      <label>Indicativo<input id="myCall" value="HP1CRM" autocomplete="off"></label>
-      <label>Operador<input id="myName" value="Juan Pérez" autocomplete="off"></label>
-      <label>QTH<input id="myQth" value="Ciudad de Panamá, Panamá" autocomplete="off"></label>
-      <label>Grid Locator<input id="myGrid" value="FJ08KV" autocomplete="off"></label>
+      <label>Indicativo<input id="myCall" placeholder="HP1ABC" autocomplete="off"></label>
+      <label>Operador<input id="myName" placeholder="Tu nombre" autocomplete="off"></label>
+      <label>QTH<input id="myQth" placeholder="Ciudad de Panamá, Panamá" autocomplete="off"></label>
+      <label>Grid Locator<input id="myGrid" placeholder="FJ08KV" autocomplete="off"></label>
       <label>Logo de la estación (PNG/JPG)
         <input type="file" id="logoFile" accept="image/*">
       </label>
@@ -475,12 +375,13 @@
     </fieldset>
   </aside>
 
-  <!-- ============ VISTA PREVIA + EXPORTACIÓN ============ -->
+  <!-- ============ STAGE ============ -->
   <main class="stage">
     <div class="stage-head">
-      <span class="t">VISTA PREVIA · TIEMPO REAL</span>
+      <span class="t">VISTA PREVIA · LIVE PREVIEW</span>
       <span class="badge">PRINT READY · 300 DPI</span>
     </div>
+
     <canvas id="canvas" width="1654" height="1063"></canvas>
 
     <div class="export-bar">
@@ -499,11 +400,11 @@
       </div>
     </div>
 
-    <p class="hint">Hora del QSO registrada automáticamente en <b>UTC</b> · v 1.0 🇵🇦</p>
+    <p class="hint">Hora del QSO en <b>UTC</b> · v 1.1 🇵🇦</p>
   </main>
 
-  <!-- ============ TARJETA HORIZONTAL: ESTACIÓN CONTACTADA ============ -->
-  <section class="contacted-panel" aria-label="Estación contactada y parámetros del QSO">
+  <!-- ============ ESTACIÓN CONTACTADA ============ -->
+  <section class="contacted-panel" aria-label="Estación contactada">
     <div class="contacted-header">
       <span class="flag-mini" aria-hidden="true">
         <svg viewBox="0 0 100 67" xmlns="http://www.w3.org/2000/svg">
@@ -520,17 +421,20 @@
     </div>
 
     <div class="contacted-fields">
-      <label>To Radio (indicativo)
-        <input id="toCall" value="DL1XYZ" autocomplete="off">
+      <label>To Radio · Indicativo
+        <input id="toCall" placeholder="DL1XYZ" autocomplete="off">
       </label>
 
       <label>Fecha y hora del QSO
-        <input type="datetime-local" id="qsoDate">
+        <div class="dt-row">
+          <input type="datetime-local" id="qsoDate">
+          <button type="button" class="btn-mini" id="btnNow" title="Usar hora actual">Ahora</button>
+        </div>
       </label>
 
       <label>Frecuencia
         <div class="freq-inline">
-          <input id="freq" value="14.250" autocomplete="off" placeholder="Ej: 14.250">
+          <input id="freq" placeholder="14.250" autocomplete="off">
           <select id="freqUnit">
             <option value="MHz" selected>MHz</option>
             <option value="kHz">kHz</option>
@@ -551,7 +455,7 @@
             <option value="60 m (5.3 MHz)">60 m · 5.3 MHz</option>
             <option value="40 m (7 MHz)">40 m · 7 MHz</option>
             <option value="30 m (10.1 MHz)">30 m · 10.1 MHz</option>
-            <option value="20 m (14 MHz)" selected>20 m · 14 MHz</option>
+            <option value="20 m (14 MHz)">20 m · 14 MHz</option>
             <option value="17 m (18.1 MHz)">17 m · 18.1 MHz</option>
             <option value="15 m (21 MHz)">15 m · 21 MHz</option>
             <option value="12 m (24.9 MHz)">12 m · 24.9 MHz</option>
@@ -574,26 +478,68 @@
             <option value="1.2 cm (24 GHz)">1.2 cm · 24 GHz</option>
             <option value="6 mm (47 GHz)">6 mm · 47 GHz</option>
             <option value="4 mm (76 GHz)">4 mm · 76 GHz</option>
-            <option value="2.5 mm (122 GHz)">2.5 mm · 122 GHz</option>
-            <option value="1.2 mm (248 GHz)">1.2 mm · 248 GHz</option>
           </optgroup>
         </select>
       </label>
 
       <label>Modo
-        <input id="mode" value="SSB" autocomplete="off">
+        <select id="mode">
+          <option value="">— Seleccionar modo —</option>
+          <optgroup label="Voz · Voice">
+            <option value="SSB (USB)">SSB · USB</option>
+            <option value="SSB (LSB)">SSB · LSB</option>
+            <option value="AM">AM</option>
+            <option value="FM">FM</option>
+            <option value="NFM">NFM</option>
+            <option value="D-STAR">D-STAR</option>
+            <option value="C4FM (System Fusion)">C4FM · System Fusion</option>
+            <option value="DMR">DMR</option>
+            <option value="P25">P25</option>
+            <option value="NXDN">NXDN</option>
+          </optgroup>
+          <optgroup label="CW · Telegrafía">
+            <option value="CW">CW</option>
+            <option value="QRSS">QRSS</option>
+          </optgroup>
+          <optgroup label="Digitales · Digital">
+            <option value="RTTY">RTTY</option>
+            <option value="PSK31">PSK31</option>
+            <option value="PSK63">PSK63</option>
+            <option value="FT8">FT8</option>
+            <option value="FT4">FT4</option>
+            <option value="JT65">JT65</option>
+            <option value="JT9">JT9</option>
+            <option value="WSPR">WSPR</option>
+            <option value="JS8Call">JS8Call</option>
+            <option value="MFSK16">MFSK16</option>
+            <option value="Olivia">Olivia</option>
+            <option value="DominoEX">DominoEX</option>
+            <option value="Contestia">Contestia</option>
+            <option value="Thor">Thor</option>
+            <option value="Packet Radio">Packet Radio</option>
+            <option value="APRS">APRS</option>
+          </optgroup>
+          <optgroup label="Imagen · Image">
+            <option value="SSTV">SSTV</option>
+            <option value="ATV">ATV</option>
+            <option value="Hellschreiber">Hellschreiber</option>
+          </optgroup>
+          <optgroup label="Otro">
+            <option value="Otro">Otro · Other</option>
+          </optgroup>
+        </select>
       </label>
 
       <label>Reporte señal (RST / SNR)
-        <input id="rst" value="59 · +12 dB" autocomplete="off">
+        <input id="rst" placeholder="59 · +12 dB" autocomplete="off">
       </label>
 
       <label>Grid Locator / QTH
-        <input id="grid" value="JN58AB · Múnich, Alemania" autocomplete="off">
+        <input id="grid" placeholder="JN58AB · Múnich, Alemania" autocomplete="off">
       </label>
 
       <label>Nota (opcional)
-        <input id="note" value="TNX fer nice QSO, hope to see you again! 73" autocomplete="off">
+        <input id="note" placeholder="TNX fer nice QSO, 73!" autocomplete="off">
       </label>
     </div>
   </section>
@@ -606,18 +552,21 @@
 
 <script>
 /* =========================================================
-   LIENZO 140mm x 90mm @ 300 DPI · PALETA PANAMÁ
+   CONSTANTES
    ========================================================= */
-const W = 1654, H = 1063, LW = 600;
+const W = 1654, H = 1063;
 const PAN_RED  = '#DA121A';
 const PAN_BLUE = '#003893';
 const PAN_NAVY = '#002B5C';
 const LABEL    = '#5b7a99';
 const DIVIDER  = '#d6e0ea';
+const BG_LIGHT = '#f0f5fb';
 
 let logoImage = null;
 
-/* ---------------- UTILIDADES ---------------- */
+/* =========================================================
+   HELPERS
+   ========================================================= */
 function fit(g, text, maxW, size, weight, family){
   let s = size;
   do{
@@ -634,8 +583,7 @@ function clipText(g, text, maxW){
   return t + '…';
 }
 function drawSpaced(g, text, x, y, color, size, spacing){
-  g.textAlign = 'left';
-  g.fillStyle = color;
+  g.textAlign = 'left'; g.fillStyle = color;
   g.font = `700 ${size}px Inter, sans-serif`;
   let cx = x;
   for (const ch of text){
@@ -647,8 +595,6 @@ function line(g, x1, y1, x2, y2, color, w){
   g.strokeStyle = color; g.lineWidth = w; g.lineCap = 'butt';
   g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
 }
-
-/* ---------------- ESTRELLA ---------------- */
 function drawStar(g, cx, cy, r, color){
   g.fillStyle = color;
   g.beginPath();
@@ -661,36 +607,31 @@ function drawStar(g, cx, cy, r, color){
   }
   g.closePath(); g.fill();
 }
-
-/* ---------------- BANDERA ---------------- */
 function drawPanamaFlag(g, x, y, w, h){
-  const hw = w / 2, hh = h / 2;
-  g.fillStyle = '#ffffff'; g.fillRect(x, y, hw, hh);
+  const hw = w/2, hh = h/2;
+  g.fillStyle = '#fff';    g.fillRect(x, y, hw, hh);
   g.fillStyle = PAN_RED;   g.fillRect(x + hw, y, hw, hh);
   g.fillStyle = PAN_BLUE;  g.fillRect(x, y + hh, hw, hh);
-  g.fillStyle = '#ffffff'; g.fillRect(x + hw, y + hh, hw, hh);
-  drawStar(g, x + hw * 0.5,      y + hh * 0.5,      hw * 0.22, PAN_BLUE);
-  drawStar(g, x + hw + hw * 0.5, y + hh + hh * 0.5, hw * 0.22, PAN_RED);
+  g.fillStyle = '#fff';    g.fillRect(x + hw, y + hh, hw, hh);
+  drawStar(g, x + hw*0.5,       y + hh*0.5,       hw*0.22, PAN_BLUE);
+  drawStar(g, x + hw + hw*0.5,  y + hh + hh*0.5,  hw*0.22, PAN_RED);
 }
-
-/* ---------------- LOGO O BANDERA ---------------- */
 function drawLogoOrFlag(g, x, y, w, h){
   g.save();
-  g.shadowColor = 'rgba(0,0,0,0.32)';
+  g.shadowColor = 'rgba(0,0,0,0.3)';
   g.shadowBlur = 10; g.shadowOffsetY = 3;
   g.fillStyle = 'rgba(255,255,255,0.97)';
   g.fillRect(x - 5, y - 5, w + 10, h + 10);
   g.restore();
-
   if (logoImage && logoImage.complete && logoImage.naturalWidth > 0){
     g.save();
     g.beginPath(); g.rect(x, y, w, h); g.clip();
-    g.fillStyle = '#ffffff'; g.fillRect(x, y, w, h);
+    g.fillStyle = '#fff'; g.fillRect(x, y, w, h);
     const ia = logoImage.naturalWidth / logoImage.naturalHeight;
     const ba = w / h;
     let dw, dh, dx, dy;
-    if (ia > ba){ dw = w; dh = w / ia; dx = x; dy = y + (h - dh) / 2; }
-    else        { dh = h; dw = h * ia; dx = x + (w - dw) / 2; dy = y; }
+    if (ia > ba){ dw = w; dh = w/ia; dx = x; dy = y + (h - dh)/2; }
+    else        { dh = h; dw = h*ia; dx = x + (w - dw)/2; dy = y; }
     g.drawImage(logoImage, dx, dy, dw, dh);
     g.restore();
   } else {
@@ -700,7 +641,6 @@ function drawLogoOrFlag(g, x, y, w, h){
   g.strokeRect(x, y, w, h);
 }
 
-/* ---------------- FECHA / HORA ---------------- */
 const MES = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 function fmtDT(v){
   if (!v) return '—';
@@ -714,56 +654,53 @@ function localNow(){
   const d = new Date(), p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
-
-/* ---------------- DATOS ---------------- */
 function getData(){
   const v = id => (document.getElementById(id).value || '').trim();
-  const freqVal  = v('freq');
-  const unitVal  = v('freqUnit') || 'MHz';
-  const bandVal  = v('band');
-
+  const freqVal = v('freq');
+  const unitVal = v('freqUnit') || 'MHz';
+  const bandVal = v('band');
   const freqStr = freqVal ? `${freqVal} ${unitVal}` : '';
-  const freqBand = (freqStr && bandVal) ? `${freqStr} · ${bandVal}`
-                  : freqStr || bandVal || '—';
-
+  const freqBand = (freqStr && bandVal) ? `${freqStr} · ${bandVal}` : (freqStr || bandVal || '—');
   return {
-    myCall  : v('myCall').toUpperCase()  || 'HP1CRM',
+    myCall  : v('myCall').toUpperCase()  || '—',
     myName  : v('myName')                || '—',
     myQth   : v('myQth')                 || '—',
     myGrid  : v('myGrid').toUpperCase()  || '—',
     toCall  : v('toCall').toUpperCase()  || '—',
     datetime: fmtDT(v('qsoDate')),
-    freq    : freqStr,
-    band    : bandVal,
     freqBand: freqBand,
-    mode    : v('mode').toUpperCase()    || '—',
+    mode    : v('mode')                  || '—',
     rst     : v('rst')                   || '—',
     grid    : v('grid')                  || '—',
     note    : v('note')
   };
 }
+function field(g, x, y, w, label, value, opts){
+  opts = opts || {};
+  const labelSize = opts.labelSize || 15;
+  const valueSize = opts.valueSize || 40;
+  const valueColor = opts.color || PAN_NAVY;
+  const labelColor = opts.labelColor || LABEL;
+  drawSpaced(g, label, x, y, labelColor, labelSize, 2.2);
+  const txt = String(value || '—');
+  const s = fit(g, txt, w, valueSize, '600', 'Inter');
+  g.fillStyle = valueColor;
+  g.font = `600 ${s}px Inter, sans-serif`;
+  g.fillText(clipText(g, txt, w), x, y + valueSize + 10);
+}
 
 /* =========================================================
-   RENDER DE LA TARJETA
+   RENDER · PLANTILLA CLÁSICA (única)
    ========================================================= */
-function render(){
-  const d  = getData();
-  const cv = document.getElementById('canvas');
-  cv.width = W; cv.height = H;
-  const g = cv.getContext('2d');
-  g.textBaseline = 'alphabetic';
-  g.textAlign = 'left';
+function renderCard(g, d){
+  const LW = 600, PAD = 68;
 
-  g.fillStyle = '#ffffff';
-  g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
 
   /* ---------- PANEL IZQUIERDO ---------- */
   const lg = g.createLinearGradient(0, 0, LW, H);
-  lg.addColorStop(0,    '#00183d');
-  lg.addColorStop(0.55, '#00337e');
-  lg.addColorStop(1,    '#002B5C');
-  g.fillStyle = lg;
-  g.fillRect(0, 0, LW, H);
+  lg.addColorStop(0, '#00183d'); lg.addColorStop(0.55, '#00337e'); lg.addColorStop(1, PAN_NAVY);
+  g.fillStyle = lg; g.fillRect(0, 0, LW, H);
 
   g.save();
   g.beginPath(); g.rect(0, 0, LW, H); g.clip();
@@ -776,113 +713,82 @@ function render(){
   for (let y = 0; y < 250; y += 46){ g.beginPath(); g.moveTo(0, y); g.lineTo(LW, y); g.stroke(); }
   g.restore();
 
-  g.fillStyle = PAN_RED;
-  g.fillRect(0, 0, LW - 10, 8);
-
+  g.fillStyle = PAN_RED; g.fillRect(0, 0, LW - 10, 8);
   const vg = g.createLinearGradient(0, 0, 0, H);
   vg.addColorStop(0, PAN_RED); vg.addColorStop(1, '#a00a12');
-  g.fillStyle = vg;
-  g.fillRect(LW - 10, 0, 10, H);
-
-  const PAD = 68;
+  g.fillStyle = vg; g.fillRect(LW - 10, 0, 10, H);
 
   drawSpaced(g, 'REPÚBLICA DE PANAMÁ', PAD, 108, 'rgba(255,255,255,0.65)', 17, 3.5);
   drawLogoOrFlag(g, LW - PAD - 132, 82, 132, 88);
 
   const csSize = fit(g, d.myCall, LW - PAD * 2, 132, '700', 'Oswald');
-  g.fillStyle = '#ffffff';
+  g.fillStyle = '#fff';
   g.font = `700 ${csSize}px Oswald, sans-serif`;
   g.fillText(d.myCall, PAD, 288);
 
-  g.fillStyle = PAN_RED;
-  g.fillRect(PAD, 315, 132, 6);
+  g.fillStyle = PAN_RED; g.fillRect(PAD, 315, 132, 6);
 
-  drawSpaced(g, 'OPERADOR', PAD, 396, 'rgba(255,255,255,0.45)', 15, 3.2);
+  drawSpaced(g, 'OPERADOR · OPERATOR', PAD, 396, 'rgba(255,255,255,0.45)', 15, 3.2);
   const ns = fit(g, d.myName, LW - PAD * 2, 40, '600', 'Inter');
-  g.fillStyle = '#ffffff';
-  g.font = `600 ${ns}px Inter, sans-serif`;
+  g.fillStyle = '#fff'; g.font = `600 ${ns}px Inter, sans-serif`;
   g.fillText(clipText(g, d.myName, LW - PAD * 2), PAD, 442);
 
   drawSpaced(g, 'QTH', PAD, 526, 'rgba(255,255,255,0.45)', 15, 3.2);
   const qs = fit(g, d.myQth, LW - PAD * 2, 32, '500', 'Inter');
-  g.fillStyle = '#d8e5f6';
-  g.font = `500 ${qs}px Inter, sans-serif`;
+  g.fillStyle = '#d8e5f6'; g.font = `500 ${qs}px Inter, sans-serif`;
   g.fillText(clipText(g, d.myQth, LW - PAD * 2), PAD, 572);
 
   drawSpaced(g, 'GRID LOCATOR', PAD, 656, 'rgba(255,255,255,0.45)', 15, 3.2);
   const gs = fit(g, d.myGrid, LW - PAD * 2, 36, '700', 'Inter');
-  g.fillStyle = '#ff6b73';
-  g.font = `700 ${gs}px Inter, sans-serif`;
+  g.fillStyle = '#ff6b73'; g.font = `700 ${gs}px Inter, sans-serif`;
   g.fillText(clipText(g, d.myGrid, LW - PAD * 2), PAD, 704);
 
   line(g, PAD, 770, LW - PAD, 770, 'rgba(255,255,255,0.16)', 1);
 
   drawSpaced(g, 'GRACIAS POR EL CONTACTO', PAD, 830, 'rgba(255,255,255,0.5)', 14, 3);
-  g.fillStyle = '#ffffff';
-  g.font = '700 58px Oswald, sans-serif';
+  g.fillStyle = '#fff'; g.font = '700 58px Oswald, sans-serif';
   g.fillText('TNX & 73', PAD, 920);
   drawSpaced(g, 'VIVA PANAMÁ', PAD, 1000, '#ff6b73', 16, 4);
 
   const fx = LW - PAD - 176, fy = 826, fw = 160, fh = 107;
-  g.save();
-  g.shadowColor = 'rgba(0,0,0,0.45)';
-  g.shadowBlur = 14; g.shadowOffsetY = 4;
-  g.fillStyle = 'rgba(255,255,255,0.96)';
-  g.fillRect(fx - 7, fy - 7, fw + 14, fh + 14);
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 14; g.shadowOffsetY = 4;
+  g.fillStyle = 'rgba(255,255,255,0.96)'; g.fillRect(fx - 7, fy - 7, fw + 14, fh + 14);
   g.restore();
   drawPanamaFlag(g, fx, fy, fw, fh);
-  g.strokeStyle = 'rgba(0,0,0,0.15)'; g.lineWidth = 1;
-  g.strokeRect(fx, fy, fw, fh);
+  g.strokeStyle = 'rgba(0,0,0,0.15)'; g.lineWidth = 1; g.strokeRect(fx, fy, fw, fh);
 
   /* ---------- PANEL DERECHO ---------- */
   const rg = g.createLinearGradient(LW, 0, W, H);
-  rg.addColorStop(0, '#ffffff');
-  rg.addColorStop(1, '#f0f5fb');
-  g.fillStyle = rg;
-  g.fillRect(LW, 0, W - LW, H);
+  rg.addColorStop(0, '#fff'); rg.addColorStop(1, BG_LIGHT);
+  g.fillStyle = rg; g.fillRect(LW, 0, W - LW, H);
 
-  const X     = LW + 70;
-  const RIGHT = W - 70;
-  const CW    = RIGHT - X;
+  const X = LW + 70, RIGHT = W - 70, CW = RIGHT - X;
 
-  g.save();
-  g.shadowColor = 'rgba(0,0,0,0.18)';
-  g.shadowBlur = 10; g.shadowOffsetY = 2;
-  g.fillStyle = '#ffffff';
-  g.fillRect(RIGHT - 152, 70, 160, 106);
+  g.save(); g.shadowColor = 'rgba(0,0,0,0.18)'; g.shadowBlur = 10; g.shadowOffsetY = 2;
+  g.fillStyle = '#fff'; g.fillRect(RIGHT - 152, 70, 160, 106);
   g.restore();
   drawPanamaFlag(g, RIGHT - 146, 76, 148, 95);
-  g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1;
-  g.strokeRect(RIGHT - 146, 76, 148, 95);
+  g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1; g.strokeRect(RIGHT - 146, 76, 148, 95);
 
-  g.fillStyle = PAN_NAVY;
-  g.font = '700 62px Oswald, sans-serif';
+  g.fillStyle = PAN_NAVY; g.font = '700 62px Oswald, sans-serif';
   g.fillText('QSL CARD', X, 128);
-
-  drawSpaced(g, 'CONFIRMACIÓN DE CONTACTO · CONTACT CONFIRMATION', X, 168, LABEL, 14.5, 2.2);
+  drawSpaced(g, 'TARJETA QSL · CONFIRMACIÓN DE CONTACTO', X, 168, LABEL, 14.5, 2.2);
 
   line(g, X, 206, RIGHT, 206, DIVIDER, 2);
-
-  drawSpaced(g, 'ESTACIÓN CONTACTADA / TO RADIO', X, 260, LABEL, 16, 2.6);
+  drawSpaced(g, 'ESTACIÓN CONTACTADA · TO RADIO', X, 260, LABEL, 16, 2.6);
 
   const ts = fit(g, d.toCall, CW, 98, '700', 'Oswald');
-  g.fillStyle = PAN_NAVY;
-  g.font = `700 ${ts}px Oswald, sans-serif`;
+  g.fillStyle = PAN_NAVY; g.font = `700 ${ts}px Oswald, sans-serif`;
   g.fillText(d.toCall, X, 356);
-
-  g.fillStyle = PAN_RED;
-  g.fillRect(X, 378, 96, 6);
-
+  g.fillStyle = PAN_RED; g.fillRect(X, 378, 96, 6);
   line(g, X, 428, RIGHT, 428, DIVIDER, 2);
 
-  const colW = (CW - 42) / 2;
-  const c1 = X, c2 = X + colW + 42;
-
-  field(g, c1, 498, colW, 'FECHA Y HORA (UTC)',        d.datetime);
-  field(g, c2, 498, colW, 'FRECUENCIA / BANDA',        d.freqBand);
-  field(g, c1, 628, colW, 'MODO',                      d.mode);
-  field(g, c2, 628, colW, 'REPORTE SEÑAL (RST / SNR)', d.rst);
-  field(g, c1, 758, CW,   'GRID LOCATOR / QTH',        d.grid);
+  const colW = (CW - 42) / 2, c1 = X, c2 = X + colW + 42;
+  field(g, c1, 498, colW, 'FECHA Y HORA · DATE & TIME', d.datetime);
+  field(g, c2, 498, colW, 'FRECUENCIA / BANDA · FREQ / BAND', d.freqBand);
+  field(g, c1, 628, colW, 'MODO · MODE', d.mode);
+  field(g, c2, 628, colW, 'REPORTE · RST / SNR', d.rst);
+  field(g, c1, 758, CW, 'GRID LOCATOR / QTH', d.grid);
 
   if (d.note){
     g.font = 'italic 400 24px Inter, sans-serif';
@@ -892,39 +798,29 @@ function render(){
 
   const SH = 118;
   const sg = g.createLinearGradient(LW, 0, W, 0);
-  sg.addColorStop(0, PAN_NAVY);
-  sg.addColorStop(1, PAN_BLUE);
-  g.fillStyle = sg;
-  g.fillRect(LW, H - SH, W - LW, SH);
-
-  g.fillStyle = PAN_RED;
-  g.fillRect(LW, H - SH, 20, SH);
-
+  sg.addColorStop(0, PAN_NAVY); sg.addColorStop(1, PAN_BLUE);
+  g.fillStyle = sg; g.fillRect(LW, H - SH, W - LW, SH);
+  g.fillStyle = PAN_RED; g.fillRect(LW, H - SH, 20, SH);
   drawStar(g, RIGHT - 70, H - SH + 34, 8, 'rgba(255,255,255,0.28)');
   drawStar(g, RIGHT - 44, H - SH + 76, 6, 'rgba(255,255,255,0.20)');
 
-  g.fillStyle = '#ffffff';
-  g.font = '700 34px Oswald, sans-serif';
-  g.textAlign = 'left';
+  g.fillStyle = '#fff'; g.font = '700 34px Oswald, sans-serif'; g.textAlign = 'left';
   g.fillText('TNX QSO · 73!', X, H - SH + 70);
-
-  g.fillStyle = 'rgba(255,255,255,0.92)';
-  g.font = '600 23px Inter, sans-serif';
+  g.fillStyle = 'rgba(255,255,255,0.92)'; g.font = '600 23px Inter, sans-serif';
   g.textAlign = 'right';
   g.fillText(`${d.myCall}  ·  ${d.myGrid}`, RIGHT, H - SH + 70);
   g.textAlign = 'left';
-
-  g.strokeStyle = 'rgba(0,0,0,0.08)'; g.lineWidth = 2;
-  g.strokeRect(1, 1, W - 2, H - 2);
 }
 
-function field(g, x, y, w, label, value){
-  drawSpaced(g, label, x, y, LABEL, 15, 2.2);
-  const txt = String(value || '—');
-  const s = fit(g, txt, w, 40, '600', 'Inter');
-  g.fillStyle = PAN_NAVY;
-  g.font = `600 ${s}px Inter, sans-serif`;
-  g.fillText(clipText(g, txt, w), x, y + 50);
+function render(){
+  const cv = document.getElementById('canvas');
+  cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  g.textBaseline = 'alphabetic';
+  g.textAlign = 'left';
+  renderCard(g, getData());
+  g.strokeStyle = 'rgba(0,0,0,0.08)'; g.lineWidth = 2;
+  g.strokeRect(1, 1, W - 2, H - 2);
 }
 
 /* =========================================================
@@ -932,21 +828,18 @@ function field(g, x, y, w, label, value){
    ========================================================= */
 function safeName(){
   const d = getData();
-  return `QSL_${d.myCall}_${d.toCall}`.replace(/[^\w\-]/g, '');
+  return `QSL_${d.myCall || 'HP'}_${d.toCall || 'TO'}`.replace(/[^\w\-]/g, '');
 }
-
 function downloadPNG(){
   const cv = document.getElementById('canvas');
   cv.toBlob(blob => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = safeName() + '.png';
+    a.href = url; a.download = safeName() + '.png';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }, 'image/png');
 }
-
 function downloadPDF(){
   const cv = document.getElementById('canvas');
   const img = cv.toDataURL('image/png', 1.0);
@@ -955,10 +848,6 @@ function downloadPDF(){
   pdf.addImage(img, 'PNG', 0, 0, 140, 90, undefined, 'FAST');
   pdf.save(safeName() + '.pdf');
 }
-
-/* =========================================================
-   COPIAR IMAGEN
-   ========================================================= */
 async function copyImageToClipboard(){
   const cv = document.getElementById('canvas');
   return new Promise((resolve, reject) => {
@@ -973,7 +862,6 @@ async function copyImageToClipboard(){
     }, 'image/png');
   });
 }
-
 async function handleCopy(){
   try{
     await copyImageToClipboard();
@@ -982,14 +870,9 @@ async function handleCopy(){
     showToast('Este navegador no permite copiar imágenes. Descarga el PNG.', 'error');
   }
 }
-
-/* =========================================================
-   COMPARTIR
-   ========================================================= */
 async function handleShare(platform){
   const d = getData();
   const text = `QSL Card · ${d.myCall} → ${d.toCall}\n${d.datetime}\n${d.freqBand} · ${d.mode} · ${d.rst}`;
-
   if (platform === 'native'){
     const cv = document.getElementById('canvas');
     cv.toBlob(async blob => {
@@ -1007,17 +890,13 @@ async function handleShare(platform){
     }, 'image/png');
     return;
   }
-
   let copied = false;
   try{ await copyImageToClipboard(); copied = true; } catch(e){}
-
   let url = '';
   if (platform === 'whatsapp')       url = 'https://wa.me/?text=' + encodeURIComponent(text);
   else if (platform === 'telegram')  url = 'https://t.me/share/url?url=' + encodeURIComponent('') + '&text=' + encodeURIComponent(text);
   else if (platform === 'email')     url = 'mailto:?subject=' + encodeURIComponent('Tarjeta QSL ' + d.myCall) + '&body=' + encodeURIComponent(text);
-
   if (url) window.open(url, '_blank', 'noopener');
-
   if (copied) showToast('Imagen copiada. Pégala en el chat.', 'success');
   else if (platform !== 'email') showToast('Imagen no copiada. Descarga el PNG y adjúntalo.', 'error');
 }
@@ -1064,7 +943,6 @@ function updateLogoUI(){
   if (logoImage){ info.style.display = 'flex'; }
   else { info.style.display = 'none'; document.getElementById('logoFile').value = ''; }
 }
-
 document.getElementById('logoFile').addEventListener('change', function(e){
   const file = e.target.files[0];
   if (!file){ logoImage = null; updateLogoUI(); render(); return; }
@@ -1081,10 +959,27 @@ document.getElementById('logoFile').addEventListener('change', function(e){
   };
   reader.readAsDataURL(file);
 });
-
 document.getElementById('logoClear').addEventListener('click', function(){
   logoImage = null; updateLogoUI(); render();
 });
+
+/* =========================================================
+   LIMPIAR CAMPOS
+   ========================================================= */
+function clearAllFields(){
+  ['myCall','myName','myQth','myGrid','toCall','freq','rst','grid','note'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('freqUnit').value = 'MHz';
+  document.getElementById('band').value = '';
+  document.getElementById('mode').value = '';
+  document.getElementById('qsoDate').value = '';
+  logoImage = null;
+  updateLogoUI();
+  render();
+  showToast('✓ Campos limpiados', 'success');
+}
 
 /* =========================================================
    TOAST
@@ -1108,8 +1003,6 @@ function showToast(msg, type){
    ========================================================= */
 const IDS = ['myCall','myName','myQth','myGrid','toCall','qsoDate','freq','freqUnit','band','mode','rst','grid','note'];
 
-document.getElementById('qsoDate').value = localNow();
-
 let timer = null;
 function scheduleRender(){ clearTimeout(timer); timer = setTimeout(render, 60); }
 IDS.forEach(id => {
@@ -1123,7 +1016,13 @@ document.getElementById('themeToggle').addEventListener('click', toggleTheme);
 document.getElementById('btnPng').addEventListener('click', downloadPNG);
 document.getElementById('btnPdf').addEventListener('click', downloadPDF);
 document.getElementById('btnCopy').addEventListener('click', handleCopy);
+document.getElementById('btnClear').addEventListener('click', clearAllFields);
+document.getElementById('btnNow').addEventListener('click', () => {
+  document.getElementById('qsoDate').value = localNow();
+  render();
+});
 
+// Share menu
 const shareMenu = document.getElementById('shareMenu');
 document.getElementById('btnShare').addEventListener('click', (e) => {
   e.stopPropagation();
@@ -1139,8 +1038,17 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.share-wrap')) shareMenu.classList.remove('open');
 });
 
+// Inicializar con campos vacíos
 (async function init(){
+  IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = '';
+  });
+  document.getElementById('freqUnit').value = 'MHz';
+
   render();
+
   try{
     await Promise.all([
       document.fonts.load('700 130px Oswald'),
