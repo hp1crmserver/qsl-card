@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QSL Generator · Panamá Edition v 1.1</title>
+<title>QSL Generator · Panamá Edition v 1.2</title>
 
 <script>
 (function(){
@@ -317,6 +317,177 @@
     letter-spacing:.3px; text-align:center}
   .hint b{color:var(--pan-red)}
 
+  /* ============ PANEL DE COLORES ============ */
+  .color-panel{
+    margin-top:18px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--stage-border);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  [data-theme="light"] .color-panel{
+    background:rgba(15,42,82,0.03);
+  }
+  .color-panel > summary{
+    padding:13px 16px;
+    cursor:pointer;
+    font-family:'Oswald',sans-serif;
+    font-size:13px;
+    letter-spacing:1.6px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-transform:uppercase;
+    font-weight:600;
+    list-style:none;
+    user-select:none;
+    transition: background .15s;
+  }
+  .color-panel > summary::-webkit-details-marker{ display:none; }
+  .color-panel > summary::marker{ content:''; }
+  .color-panel > summary:hover{ background:var(--toggle-bg-hover); }
+  .color-panel .cp-icon{ font-size:16px; }
+  .color-panel .cp-chevron{
+    margin-left:auto; transition:transform .2s;
+    font-size:11px; color:var(--muted);
+  }
+  .color-panel[open] .cp-chevron{ transform:rotate(180deg); }
+
+  .color-panel-body{ padding: 0 16px 16px; }
+
+  .theme-presets{
+    display:flex; flex-wrap:wrap; gap:8px;
+    padding: 0 0 14px;
+    border-bottom: 1px dashed var(--stage-border);
+    margin-bottom: 14px;
+  }
+  .preset-btn{
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    padding:7px 12px;
+    border-radius:8px;
+    background:var(--toggle-bg);
+    color:var(--text);
+    border:1px solid var(--panel-border);
+    cursor:pointer;
+    transition:.15s;
+    text-transform:none;
+    letter-spacing:.3px;
+    line-height:1;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+  }
+  .preset-btn:hover{
+    border-color:var(--pan-red);
+    background:var(--toggle-bg-hover);
+    transform:translateY(-1px);
+  }
+  .preset-btn:active{ transform:translateY(0) scale(.97); }
+
+  .color-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+  }
+  @media(max-width:1100px){ .color-grid{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:700px){ .color-grid{ grid-template-columns:1fr; } }
+
+  .color-group{
+    border:1px solid var(--stage-border);
+    border-radius:8px;
+    padding:10px 12px 6px;
+    background:rgba(255,255,255,0.02);
+    margin:0;
+  }
+  [data-theme="light"] .color-group{
+    background:rgba(15,42,82,0.02);
+  }
+  .color-group legend{
+    font-family:'Oswald',sans-serif;
+    font-size:10.5px;
+    letter-spacing:1.6px;
+    color:var(--pan-red);
+    text-transform:uppercase;
+    padding:0 6px;
+    margin-left:-4px;
+    border:none;
+    width:auto;
+    margin-bottom:4px;
+    font-weight:600;
+  }
+  .color-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:3px 0;
+    margin:0;
+    font-size:11px;
+    letter-spacing:.2px;
+    text-transform:none;
+    color:var(--muted);
+    font-weight:500;
+    cursor:pointer;
+    line-height:1.2;
+  }
+  .color-row > span{
+    flex:1;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .color-row input[type="color"]{
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    appearance:none;
+    width:38px;
+    height:24px;
+    padding:0;
+    margin:0;
+    border:2px solid var(--input-border);
+    border-radius:5px;
+    cursor:pointer;
+    background:transparent;
+    flex-shrink:0;
+    transition: border-color .15s, transform .15s;
+  }
+  .color-row input[type="color"]:hover{
+    border-color:var(--pan-red);
+    transform:scale(1.06);
+  }
+  .color-row input[type="color"]::-webkit-color-swatch-wrapper{ padding:1px; }
+  .color-row input[type="color"]::-webkit-color-swatch{ border:none; border-radius:3px; }
+  .color-row input[type="color"]::-moz-color-swatch{ border:none; border-radius:3px; }
+
+  .btn-reset-colors{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin:14px auto 0;
+    padding:10px 20px;
+    background:transparent;
+    color:var(--muted);
+    border:1px dashed var(--input-border);
+    border-radius:9px;
+    font-family:'Oswald',sans-serif;
+    font-size:12px;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .18s;
+  }
+  .btn-reset-colors:hover{
+    border-color:var(--pan-red);
+    color:var(--pan-red);
+    background:rgba(218,18,26,.06);
+  }
+  .btn-reset-colors:active{ transform:scale(.98); }
+
   .site-footer{
     text-align:center; padding:24px 16px 36px;
     font-size:12.5px; color:var(--muted); letter-spacing:.4px;
@@ -345,14 +516,13 @@
 
 <div class="app">
 
-  <!-- ============ PANEL MI ESTACIÓN ============ -->
   <aside class="panel">
     <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema" type="button">🌙</button>
 
     <div class="brand">
       <span class="dot"></span>
       <h1>QSL <span>GEN</span></h1>
-      <span class="version-tag">v 1.1</span>
+      <span class="version-tag">v 1.2</span>
       <span class="flag-emoji">🇵🇦</span>
     </div>
     <p class="sub">Panamá Edition · <b>140 × 90 mm</b> · 300 DPI</p>
@@ -375,7 +545,6 @@
     </fieldset>
   </aside>
 
-  <!-- ============ STAGE ============ -->
   <main class="stage">
     <div class="stage-head">
       <span class="t">VISTA PREVIA · LIVE PREVIEW</span>
@@ -400,10 +569,73 @@
       </div>
     </div>
 
-    <p class="hint">Hora del QSO en <b>UTC</b> · v 1.1 🇵🇦</p>
+    <p class="hint">Hora del QSO en <b>UTC</b> · v 1.2 🇵🇦</p>
+
+    <!-- ============ PANEL DE COLORES ============ -->
+    <details class="color-panel" id="colorPanel">
+      <summary>
+        <span class="cp-icon">🎨</span>
+        <span>Personalizar colores de la tarjeta</span>
+        <span class="cp-chevron">▼</span>
+      </summary>
+      <div class="color-panel-body">
+
+        <div class="theme-presets" role="group" aria-label="Temas predefinidos">
+          <button type="button" class="preset-btn" data-preset="panama">🇵🇦 Panamá</button>
+          <button type="button" class="preset-btn" data-preset="ocean">🌊 Océano</button>
+          <button type="button" class="preset-btn" data-preset="sunset">🌅 Atardecer</button>
+          <button type="button" class="preset-btn" data-preset="jungle">🌿 Selva</button>
+        </div>
+
+        <div class="color-grid">
+
+          <fieldset class="color-group">
+            <legend>Panel izquierdo</legend>
+            <label class="color-row"><span>Fondo superior</span><input type="color" data-color="leftBgTop"></label>
+            <label class="color-row"><span>Fondo medio</span><input type="color" data-color="leftBgMid"></label>
+            <label class="color-row"><span>Fondo inferior</span><input type="color" data-color="leftBgBottom"></label>
+            <label class="color-row"><span>Acento</span><input type="color" data-color="leftAccent"></label>
+            <label class="color-row"><span>Encabezado</span><input type="color" data-color="leftHeaderText"></label>
+            <label class="color-row"><span>Indicativo</span><input type="color" data-color="leftCallSign"></label>
+            <label class="color-row"><span>Etiquetas</span><input type="color" data-color="leftLabel"></label>
+            <label class="color-row"><span>Operador</span><input type="color" data-color="leftText"></label>
+            <label class="color-row"><span>QTH</span><input type="color" data-color="leftText2"></label>
+            <label class="color-row"><span>Grid locator</span><input type="color" data-color="leftGridColor"></label>
+            <label class="color-row"><span>Pie (gracias)</span><input type="color" data-color="leftFooterLabel"></label>
+            <label class="color-row"><span>TNX &amp; 73</span><input type="color" data-color="leftFooterText"></label>
+            <label class="color-row"><span>Eslogan</span><input type="color" data-color="leftSlogan"></label>
+            <label class="color-row"><span>Divisor</span><input type="color" data-color="leftDivider"></label>
+          </fieldset>
+
+          <fieldset class="color-group">
+            <legend>Panel derecho</legend>
+            <label class="color-row"><span>Fondo inicio</span><input type="color" data-color="rightBgStart"></label>
+            <label class="color-row"><span>Fondo fin</span><input type="color" data-color="rightBgEnd"></label>
+            <label class="color-row"><span>Título / call</span><input type="color" data-color="rightTitle"></label>
+            <label class="color-row"><span>Etiquetas</span><input type="color" data-color="rightLabel"></label>
+            <label class="color-row"><span>Valores</span><input type="color" data-color="rightValue"></label>
+            <label class="color-row"><span>Acento</span><input type="color" data-color="rightAccent"></label>
+            <label class="color-row"><span>Divisor</span><input type="color" data-color="rightDivider"></label>
+            <label class="color-row"><span>Nota</span><input type="color" data-color="rightNote"></label>
+          </fieldset>
+
+          <fieldset class="color-group">
+            <legend>Franja inferior</legend>
+            <label class="color-row"><span>Fondo inicio</span><input type="color" data-color="bottomBgStart"></label>
+            <label class="color-row"><span>Fondo fin</span><input type="color" data-color="bottomBgEnd"></label>
+            <label class="color-row"><span>Acento</span><input type="color" data-color="bottomAccent"></label>
+            <label class="color-row"><span>Texto principal</span><input type="color" data-color="bottomText"></label>
+            <label class="color-row"><span>Subtexto</span><input type="color" data-color="bottomSubtext"></label>
+          </fieldset>
+
+        </div>
+
+        <button type="button" id="resetColors" class="btn-reset-colors">↺ Restablecer paleta original</button>
+      </div>
+    </details>
+
   </main>
 
-  <!-- ============ ESTACIÓN CONTACTADA ============ -->
   <section class="contacted-panel" aria-label="Estación contactada">
     <div class="contacted-header">
       <span class="flag-mini" aria-hidden="true">
@@ -565,6 +797,86 @@ const BG_LIGHT = '#f0f5fb';
 let logoImage = null;
 
 /* =========================================================
+   PALETA POR DEFECTO (personalizable)
+   ========================================================= */
+const DEFAULT_COLORS = {
+  // Panel izquierdo
+  leftBgTop:      '#00183d',
+  leftBgMid:      '#00337e',
+  leftBgBottom:   '#002B5C',
+  leftAccent:     '#DA121A',
+  leftHeaderText: '#a6b8d2',
+  leftCallSign:   '#ffffff',
+  leftLabel:      '#738fb8',
+  leftText:       '#ffffff',
+  leftText2:      '#d8e5f6',
+  leftGridColor:  '#ff6b73',
+  leftFooterLabel:'#8099be',
+  leftFooterText: '#ffffff',
+  leftSlogan:     '#ff6b73',
+  leftDivider:    '#295493',
+
+  // Panel derecho
+  rightBgStart:   '#ffffff',
+  rightBgEnd:     '#f0f5fb',
+  rightTitle:     '#002B5C',
+  rightLabel:     '#5b7a99',
+  rightValue:     '#002B5C',
+  rightAccent:    '#DA121A',
+  rightDivider:   '#d6e0ea',
+  rightNote:      '#7b8ba3',
+
+  // Franja inferior
+  bottomBgStart:  '#002B5C',
+  bottomBgEnd:    '#003893',
+  bottomAccent:   '#DA121A',
+  bottomText:     '#ffffff',
+  bottomSubtext:  '#ebeff6'
+};
+
+/* Presets temáticos */
+const PRESETS = {
+  panama: { ...DEFAULT_COLORS },
+  ocean: {
+    ...DEFAULT_COLORS,
+    leftBgTop:'#001f3f', leftBgMid:'#003366', leftBgBottom:'#00224d',
+    leftAccent:'#0074b7',
+    leftHeaderText:'#8fb8e0', leftLabel:'#6a94c7', leftText2:'#b8d4f0',
+    leftGridColor:'#4fc3f7', leftSlogan:'#4fc3f7', leftDivider:'#1e4a80',
+    rightTitle:'#003366', rightValue:'#003366', rightAccent:'#0074b7',
+    bottomBgStart:'#003366', bottomBgEnd:'#0074b7',
+    bottomAccent:'#00b8d4', bottomSubtext:'#e0f2fe'
+  },
+  sunset: {
+    ...DEFAULT_COLORS,
+    leftBgTop:'#2d1b3d', leftBgMid:'#6b1e3f', leftBgBottom:'#3d0f1f',
+    leftAccent:'#ff6b35',
+    leftHeaderText:'#f5b8a8', leftLabel:'#d48ba3', leftText2:'#f5d0c5',
+    leftGridColor:'#ffaa66', leftSlogan:'#ffaa66', leftDivider:'#7a3550',
+    rightTitle:'#3d0f1f', rightValue:'#3d0f1f', rightAccent:'#ff6b35',
+    rightLabel:'#9b6a7a',
+    rightBgStart:'#fff8f5', rightBgEnd:'#ffe8dd',
+    bottomBgStart:'#3d0f1f', bottomBgEnd:'#6b1e3f',
+    bottomAccent:'#ff6b35', bottomSubtext:'#ffe0d0'
+  },
+  jungle: {
+    ...DEFAULT_COLORS,
+    leftBgTop:'#0a2e1f', leftBgMid:'#14532d', leftBgBottom:'#052e16',
+    leftAccent:'#f5a623',
+    leftHeaderText:'#a7d4b8', leftLabel:'#6a9b7a', leftText2:'#c5e0cf',
+    leftGridColor:'#f5d97a', leftSlogan:'#f5d97a', leftDivider:'#1e5a35',
+    rightTitle:'#14532d', rightValue:'#14532d', rightAccent:'#d97706',
+    rightLabel:'#5a7a6b',
+    rightBgStart:'#f8fdf9', rightBgEnd:'#e8f5ec',
+    bottomBgStart:'#052e16', bottomBgEnd:'#14532d',
+    bottomAccent:'#f5a623', bottomSubtext:'#d5f0e0'
+  }
+};
+
+let cardColors = { ...DEFAULT_COLORS };
+const COLORS_STORAGE_KEY = 'qsl-card-colors';
+
+/* =========================================================
    HELPERS
    ========================================================= */
 function fit(g, text, maxW, size, weight, family){
@@ -640,6 +952,14 @@ function drawLogoOrFlag(g, x, y, w, h){
   g.strokeStyle = 'rgba(0,0,0,0.14)'; g.lineWidth = 1;
   g.strokeRect(x, y, w, h);
 }
+function darken(hex, amt){
+  const num = parseInt(hex.replace('#',''), 16);
+  let r = (num >> 16) & 255, g = (num >> 8) & 255, b = num & 255;
+  r = Math.max(0, Math.min(255, Math.round(r * (1 + amt))));
+  g = Math.max(0, Math.min(255, Math.round(g * (1 + amt))));
+  b = Math.max(0, Math.min(255, Math.round(b * (1 + amt))));
+  return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+}
 
 const MES = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
 function fmtDT(v){
@@ -675,80 +995,88 @@ function getData(){
     note    : v('note')
   };
 }
-function field(g, x, y, w, label, value, opts){
+function field(g, x, y, w, label, value, C, opts){
   opts = opts || {};
   const labelSize = opts.labelSize || 15;
   const valueSize = opts.valueSize || 40;
-  const valueColor = opts.color || PAN_NAVY;
-  const labelColor = opts.labelColor || LABEL;
-  drawSpaced(g, label, x, y, labelColor, labelSize, 2.2);
+  drawSpaced(g, label, x, y, C.rightLabel, labelSize, 2.2);
   const txt = String(value || '—');
   const s = fit(g, txt, w, valueSize, '600', 'Inter');
-  g.fillStyle = valueColor;
+  g.fillStyle = C.rightValue;
   g.font = `600 ${s}px Inter, sans-serif`;
   g.fillText(clipText(g, txt, w), x, y + valueSize + 10);
 }
 
 /* =========================================================
-   RENDER · PLANTILLA CLÁSICA (única)
+   RENDER · TARJETA CON COLORES PERSONALIZADOS
    ========================================================= */
 function renderCard(g, d){
+  const C = cardColors;
   const LW = 600, PAD = 68;
 
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
 
-  /* ---------- PANEL IZQUIERDO ---------- */
+  /* ===== PANEL IZQUIERDO ===== */
   const lg = g.createLinearGradient(0, 0, LW, H);
-  lg.addColorStop(0, '#00183d'); lg.addColorStop(0.55, '#00337e'); lg.addColorStop(1, PAN_NAVY);
+  lg.addColorStop(0,    C.leftBgTop);
+  lg.addColorStop(0.55, C.leftBgMid);
+  lg.addColorStop(1,    C.leftBgBottom);
   g.fillStyle = lg; g.fillRect(0, 0, LW, H);
 
+  // Wave pattern (adaptive)
   g.save();
   g.beginPath(); g.rect(0, 0, LW, H); g.clip();
-  g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 2;
+  g.globalAlpha = 0.07; g.strokeStyle = C.leftCallSign; g.lineWidth = 2;
   for (let r = 130; r <= 1100; r += 78){
     g.beginPath(); g.arc(-100, H + 100, r, 0, Math.PI * 2); g.stroke();
   }
-  g.strokeStyle = 'rgba(255,255,255,0.04)'; g.lineWidth = 1;
+  g.globalAlpha = 0.04; g.lineWidth = 1;
   for (let x = 0; x < LW; x += 46){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 250); g.stroke(); }
   for (let y = 0; y < 250; y += 46){ g.beginPath(); g.moveTo(0, y); g.lineTo(LW, y); g.stroke(); }
+  g.globalAlpha = 1;
   g.restore();
 
-  g.fillStyle = PAN_RED; g.fillRect(0, 0, LW - 10, 8);
+  // Top accent strip
+  g.fillStyle = C.leftAccent;
+  g.fillRect(0, 0, LW - 10, 8);
+
+  // Vertical accent bar
   const vg = g.createLinearGradient(0, 0, 0, H);
-  vg.addColorStop(0, PAN_RED); vg.addColorStop(1, '#a00a12');
+  vg.addColorStop(0, C.leftAccent);
+  vg.addColorStop(1, darken(C.leftAccent, -0.35));
   g.fillStyle = vg; g.fillRect(LW - 10, 0, 10, H);
 
-  drawSpaced(g, 'REPÚBLICA DE PANAMÁ', PAD, 108, 'rgba(255,255,255,0.65)', 17, 3.5);
+  drawSpaced(g, 'REPÚBLICA DE PANAMÁ', PAD, 108, C.leftHeaderText, 17, 3.5);
   drawLogoOrFlag(g, LW - PAD - 132, 82, 132, 88);
 
   const csSize = fit(g, d.myCall, LW - PAD * 2, 132, '700', 'Oswald');
-  g.fillStyle = '#fff';
+  g.fillStyle = C.leftCallSign;
   g.font = `700 ${csSize}px Oswald, sans-serif`;
   g.fillText(d.myCall, PAD, 288);
 
-  g.fillStyle = PAN_RED; g.fillRect(PAD, 315, 132, 6);
+  g.fillStyle = C.leftAccent; g.fillRect(PAD, 315, 132, 6);
 
-  drawSpaced(g, 'OPERADOR · OPERATOR', PAD, 396, 'rgba(255,255,255,0.45)', 15, 3.2);
+  drawSpaced(g, 'OPERADOR · OPERATOR', PAD, 396, C.leftLabel, 15, 3.2);
   const ns = fit(g, d.myName, LW - PAD * 2, 40, '600', 'Inter');
-  g.fillStyle = '#fff'; g.font = `600 ${ns}px Inter, sans-serif`;
+  g.fillStyle = C.leftText; g.font = `600 ${ns}px Inter, sans-serif`;
   g.fillText(clipText(g, d.myName, LW - PAD * 2), PAD, 442);
 
-  drawSpaced(g, 'QTH', PAD, 526, 'rgba(255,255,255,0.45)', 15, 3.2);
+  drawSpaced(g, 'QTH', PAD, 526, C.leftLabel, 15, 3.2);
   const qs = fit(g, d.myQth, LW - PAD * 2, 32, '500', 'Inter');
-  g.fillStyle = '#d8e5f6'; g.font = `500 ${qs}px Inter, sans-serif`;
+  g.fillStyle = C.leftText2; g.font = `500 ${qs}px Inter, sans-serif`;
   g.fillText(clipText(g, d.myQth, LW - PAD * 2), PAD, 572);
 
-  drawSpaced(g, 'GRID LOCATOR', PAD, 656, 'rgba(255,255,255,0.45)', 15, 3.2);
+  drawSpaced(g, 'GRID LOCATOR', PAD, 656, C.leftLabel, 15, 3.2);
   const gs = fit(g, d.myGrid, LW - PAD * 2, 36, '700', 'Inter');
-  g.fillStyle = '#ff6b73'; g.font = `700 ${gs}px Inter, sans-serif`;
+  g.fillStyle = C.leftGridColor; g.font = `700 ${gs}px Inter, sans-serif`;
   g.fillText(clipText(g, d.myGrid, LW - PAD * 2), PAD, 704);
 
-  line(g, PAD, 770, LW - PAD, 770, 'rgba(255,255,255,0.16)', 1);
+  line(g, PAD, 770, LW - PAD, 770, C.leftDivider, 1);
 
-  drawSpaced(g, 'GRACIAS POR EL CONTACTO', PAD, 830, 'rgba(255,255,255,0.5)', 14, 3);
-  g.fillStyle = '#fff'; g.font = '700 58px Oswald, sans-serif';
+  drawSpaced(g, 'GRACIAS POR EL CONTACTO', PAD, 830, C.leftFooterLabel, 14, 3);
+  g.fillStyle = C.leftFooterText; g.font = '700 58px Oswald, sans-serif';
   g.fillText('TNX & 73', PAD, 920);
-  drawSpaced(g, 'VIVA PANAMÁ', PAD, 1000, '#ff6b73', 16, 4);
+  drawSpaced(g, 'VIVA PANAMÁ', PAD, 1000, C.leftSlogan, 16, 4);
 
   const fx = LW - PAD - 176, fy = 826, fw = 160, fh = 107;
   g.save(); g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 14; g.shadowOffsetY = 4;
@@ -757,9 +1085,10 @@ function renderCard(g, d){
   drawPanamaFlag(g, fx, fy, fw, fh);
   g.strokeStyle = 'rgba(0,0,0,0.15)'; g.lineWidth = 1; g.strokeRect(fx, fy, fw, fh);
 
-  /* ---------- PANEL DERECHO ---------- */
+  /* ===== PANEL DERECHO ===== */
   const rg = g.createLinearGradient(LW, 0, W, H);
-  rg.addColorStop(0, '#fff'); rg.addColorStop(1, BG_LIGHT);
+  rg.addColorStop(0, C.rightBgStart);
+  rg.addColorStop(1, C.rightBgEnd);
   g.fillStyle = rg; g.fillRect(LW, 0, W - LW, H);
 
   const X = LW + 70, RIGHT = W - 70, CW = RIGHT - X;
@@ -770,43 +1099,48 @@ function renderCard(g, d){
   drawPanamaFlag(g, RIGHT - 146, 76, 148, 95);
   g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1; g.strokeRect(RIGHT - 146, 76, 148, 95);
 
-  g.fillStyle = PAN_NAVY; g.font = '700 62px Oswald, sans-serif';
+  g.fillStyle = C.rightTitle; g.font = '700 62px Oswald, sans-serif';
   g.fillText('QSL CARD', X, 128);
-  drawSpaced(g, 'TARJETA QSL · CONFIRMACIÓN DE CONTACTO', X, 168, LABEL, 14.5, 2.2);
+  drawSpaced(g, 'TARJETA QSL · CONFIRMACIÓN DE CONTACTO', X, 168, C.rightLabel, 14.5, 2.2);
 
-  line(g, X, 206, RIGHT, 206, DIVIDER, 2);
-  drawSpaced(g, 'ESTACIÓN CONTACTADA · TO RADIO', X, 260, LABEL, 16, 2.6);
+  line(g, X, 206, RIGHT, 206, C.rightDivider, 2);
+  drawSpaced(g, 'ESTACIÓN CONTACTADA · TO RADIO', X, 260, C.rightLabel, 16, 2.6);
 
   const ts = fit(g, d.toCall, CW, 98, '700', 'Oswald');
-  g.fillStyle = PAN_NAVY; g.font = `700 ${ts}px Oswald, sans-serif`;
+  g.fillStyle = C.rightTitle; g.font = `700 ${ts}px Oswald, sans-serif`;
   g.fillText(d.toCall, X, 356);
-  g.fillStyle = PAN_RED; g.fillRect(X, 378, 96, 6);
-  line(g, X, 428, RIGHT, 428, DIVIDER, 2);
+  g.fillStyle = C.rightAccent; g.fillRect(X, 378, 96, 6);
+  line(g, X, 428, RIGHT, 428, C.rightDivider, 2);
 
   const colW = (CW - 42) / 2, c1 = X, c2 = X + colW + 42;
-  field(g, c1, 498, colW, 'FECHA Y HORA · DATE & TIME', d.datetime);
-  field(g, c2, 498, colW, 'FRECUENCIA / BANDA · FREQ / BAND', d.freqBand);
-  field(g, c1, 628, colW, 'MODO · MODE', d.mode);
-  field(g, c2, 628, colW, 'REPORTE · RST / SNR', d.rst);
-  field(g, c1, 758, CW, 'GRID LOCATOR / QTH', d.grid);
+  field(g, c1, 498, colW, 'FECHA Y HORA · DATE & TIME', d.datetime, C);
+  field(g, c2, 498, colW, 'FRECUENCIA / BANDA · FREQ / BAND', d.freqBand, C);
+  field(g, c1, 628, colW, 'MODO · MODE', d.mode, C);
+  field(g, c2, 628, colW, 'REPORTE · RST / SNR', d.rst, C);
+  field(g, c1, 758, CW, 'GRID LOCATOR / QTH', d.grid, C);
 
   if (d.note){
     g.font = 'italic 400 24px Inter, sans-serif';
-    g.fillStyle = '#7b8ba3';
+    g.fillStyle = C.rightNote;
     g.fillText(clipText(g, d.note, CW), X, 884);
   }
 
+  /* ===== FRANJA INFERIOR ===== */
   const SH = 118;
   const sg = g.createLinearGradient(LW, 0, W, 0);
-  sg.addColorStop(0, PAN_NAVY); sg.addColorStop(1, PAN_BLUE);
+  sg.addColorStop(0, C.bottomBgStart);
+  sg.addColorStop(1, C.bottomBgEnd);
   g.fillStyle = sg; g.fillRect(LW, H - SH, W - LW, SH);
-  g.fillStyle = PAN_RED; g.fillRect(LW, H - SH, 20, SH);
-  drawStar(g, RIGHT - 70, H - SH + 34, 8, 'rgba(255,255,255,0.28)');
-  drawStar(g, RIGHT - 44, H - SH + 76, 6, 'rgba(255,255,255,0.20)');
 
-  g.fillStyle = '#fff'; g.font = '700 34px Oswald, sans-serif'; g.textAlign = 'left';
+  g.fillStyle = C.bottomAccent; g.fillRect(LW, H - SH, 20, SH);
+
+  g.globalAlpha = 0.28; drawStar(g, RIGHT - 70, H - SH + 34, 8, C.bottomText);
+  g.globalAlpha = 0.20; drawStar(g, RIGHT - 44, H - SH + 76, 6, C.bottomText);
+  g.globalAlpha = 1;
+
+  g.fillStyle = C.bottomText; g.font = '700 34px Oswald, sans-serif'; g.textAlign = 'left';
   g.fillText('TNX QSO · 73!', X, H - SH + 70);
-  g.fillStyle = 'rgba(255,255,255,0.92)'; g.font = '600 23px Inter, sans-serif';
+  g.fillStyle = C.bottomSubtext; g.font = '600 23px Inter, sans-serif';
   g.textAlign = 'right';
   g.fillText(`${d.myCall}  ·  ${d.myGrid}`, RIGHT, H - SH + 70);
   g.textAlign = 'left';
@@ -821,6 +1155,55 @@ function render(){
   renderCard(g, getData());
   g.strokeStyle = 'rgba(0,0,0,0.08)'; g.lineWidth = 2;
   g.strokeRect(1, 1, W - 2, H - 2);
+}
+
+/* =========================================================
+   COLORES · carga / guardado / UI
+   ========================================================= */
+function loadColors(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(COLORS_STORAGE_KEY) || 'null');
+    if (saved && typeof saved === 'object'){
+      cardColors = { ...DEFAULT_COLORS, ...saved };
+    }
+  }catch(e){}
+}
+function saveColors(){
+  try{ localStorage.setItem(COLORS_STORAGE_KEY, JSON.stringify(cardColors)); }catch(e){}
+}
+function syncColorInputs(){
+  document.querySelectorAll('input[data-color]').forEach(inp => {
+    const k = inp.dataset.color;
+    if (cardColors[k]) inp.value = cardColors[k];
+  });
+}
+function bindColorInputs(){
+  let t = null;
+  document.querySelectorAll('input[data-color]').forEach(inp => {
+    const handler = () => {
+      cardColors[inp.dataset.color] = inp.value;
+      clearTimeout(t);
+      t = setTimeout(() => { saveColors(); render(); }, 30);
+    };
+    inp.addEventListener('input', handler);
+    inp.addEventListener('change', handler);
+  });
+}
+function applyPreset(name){
+  if (!PRESETS[name]) return;
+  cardColors = { ...PRESETS[name] };
+  saveColors();
+  syncColorInputs();
+  render();
+  const labels = { panama:'Panamá', ocean:'Océano', sunset:'Atardecer', jungle:'Selva' };
+  showToast(`✓ Tema "${labels[name] || name}" aplicado`, 'success');
+}
+function resetColors(){
+  cardColors = { ...DEFAULT_COLORS };
+  saveColors();
+  syncColorInputs();
+  render();
+  showToast('✓ Paleta original restablecida', 'success');
 }
 
 /* =========================================================
@@ -853,9 +1236,7 @@ async function copyImageToClipboard(){
   return new Promise((resolve, reject) => {
     cv.toBlob(async blob => {
       try{
-        if (!navigator.clipboard || !window.ClipboardItem){
-          throw new Error('Clipboard API no disponible');
-        }
+        if (!navigator.clipboard || !window.ClipboardItem) throw new Error('no');
         await navigator.clipboard.write([ new ClipboardItem({ 'image/png': blob }) ]);
         resolve(true);
       }catch(e){ reject(e); }
@@ -902,7 +1283,7 @@ async function handleShare(platform){
 }
 
 /* =========================================================
-   TEMA
+   TEMA UI
    ========================================================= */
 const THEME_KEY = 'qsl-theme';
 function applyTheme(theme){
@@ -926,9 +1307,7 @@ function toggleTheme(){
   if (window.matchMedia){
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const handler = (e) => {
-      if (!localStorage.getItem(THEME_KEY)){
-        applyTheme(e.matches ? 'dark' : 'light');
-      }
+      if (!localStorage.getItem(THEME_KEY)) applyTheme(e.matches ? 'dark' : 'light');
     };
     if (mq.addEventListener) mq.addEventListener('change', handler);
     else if (mq.addListener) mq.addListener(handler);
@@ -964,7 +1343,7 @@ document.getElementById('logoClear').addEventListener('click', function(){
 });
 
 /* =========================================================
-   LIMPIAR CAMPOS
+   LIMPIAR
    ========================================================= */
 function clearAllFields(){
   ['myCall','myName','myQth','myGrid','toCall','freq','rst','grid','note'].forEach(id => {
@@ -1021,8 +1400,12 @@ document.getElementById('btnNow').addEventListener('click', () => {
   document.getElementById('qsoDate').value = localNow();
   render();
 });
+document.getElementById('resetColors').addEventListener('click', resetColors);
 
-// Share menu
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+});
+
 const shareMenu = document.getElementById('shareMenu');
 document.getElementById('btnShare').addEventListener('click', (e) => {
   e.stopPropagation();
@@ -1038,7 +1421,6 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.share-wrap')) shareMenu.classList.remove('open');
 });
 
-// Inicializar con campos vacíos
 (async function init(){
   IDS.forEach(id => {
     const el = document.getElementById(id);
@@ -1046,6 +1428,10 @@ document.addEventListener('click', (e) => {
     el.value = '';
   });
   document.getElementById('freqUnit').value = 'MHz';
+
+  loadColors();
+  syncColorInputs();
+  bindColorInputs();
 
   render();
 
